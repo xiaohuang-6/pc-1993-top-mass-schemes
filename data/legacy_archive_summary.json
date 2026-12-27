@@ -1,0 +1,118 @@
+{
+  "defects_identified": [
+    "Zero QCD mass schemes (no MSR/MSbar/1S/PS, no alpha_s running, no renormalon, no CR, no Gamma_t, no shower cutoff Q_0).",
+    "Baseline mean biased negative (~ -0.0846 GeV) by nonlinear Wb Jacobian curvature -sigma_Eb^2 / (2 m_t) despite zero input bias.",
+    "Out-of-window events (|r - m| >= 25 GeV) filled with 0 instead of excluded, distorting raw mean shift relative to conditional mean.",
+    "Ratio column b/a is numerically unstable and sign-flips across 4350 rows because baseline a < 0 on all 32768 rows.",
+    "Standard error uses population denominator 1/N instead of sample denominator 1/(N-1) (negligible 3.8e-6 relative bias at N=131,072)."
+  ],
+  "eb_rest_frame_GeV": 67.513304,
+  "exact_truncated_gaussian_baseline_GeV": -0.084646,
+  "leading_jacobian_bias_GeV": -0.084555,
+  "max_abs_quad_resid_GeV": 0.011098,
+  "sigma_eb_GeV": 5.401064,
+  "source": "jobs/PC-1993/solve.cpp + results_0..3.json (audited read-only, not redistributed)",
+  "tasks": [
+    {
+      "a_mean_GeV": -0.084825,
+      "a_mean_zscore_vs_exact": -1.088,
+      "a_std_GeV": 0.015106,
+      "delta_mean_GeV": -0.250111,
+      "expected_a_std_GeV": 0.014918,
+      "neg_baseline_rows": 8192,
+      "neg_variant_rows": 6129,
+      "out_of_cone_max_GeV": 1.0,
+      "quad_resid_max_abs_GeV": 0.003689,
+      "quad_resid_mean_GeV": -0.000305,
+      "ratio_abs_gt10_rows": 1092,
+      "ratio_formula_max_err": 1.536e-09,
+      "ratio_max": 26.0893,
+      "ratio_min": -16.3412,
+      "ratio_neg_rows": 2063,
+      "rows": 8192,
+      "se_median_GeV": 0.000425001,
+      "task": 0,
+      "y_window_GeV": [
+        44.3249,
+        94.3249
+      ]
+    },
+    {
+      "a_mean_GeV": -0.084537,
+      "a_mean_zscore_vs_exact": 0.665,
+      "a_std_GeV": 0.014899,
+      "delta_mean_GeV": -0.497911,
+      "expected_a_std_GeV": 0.014918,
+      "neg_baseline_rows": 8192,
+      "neg_variant_rows": 7144,
+      "out_of_cone_max_GeV": 2.0,
+      "quad_resid_max_abs_GeV": 0.005898,
+      "quad_resid_mean_GeV": -0.000581,
+      "ratio_abs_gt10_rows": 2619,
+      "ratio_formula_max_err": 1.346e-09,
+      "ratio_max": 37.5987,
+      "ratio_min": -8.8896,
+      "ratio_neg_rows": 1048,
+      "rows": 8192,
+      "se_median_GeV": 0.000820346,
+      "task": 1,
+      "y_window_GeV": [
+        44.3249,
+        94.3249
+      ]
+    },
+    {
+      "a_mean_GeV": -0.084658,
+      "a_mean_zscore_vs_exact": -0.07,
+      "a_std_GeV": 0.015053,
+      "delta_mean_GeV": -0.755363,
+      "expected_a_std_GeV": 0.014918,
+      "neg_baseline_rows": 8192,
+      "neg_variant_rows": 7509,
+      "out_of_cone_max_GeV": 3.0,
+      "quad_resid_max_abs_GeV": 0.009459,
+      "quad_resid_mean_GeV": -0.000898,
+      "ratio_abs_gt10_rows": 4074,
+      "ratio_formula_max_err": 1.43e-09,
+      "ratio_max": 47.8886,
+      "ratio_min": -10.1854,
+      "ratio_neg_rows": 683,
+      "rows": 8192,
+      "se_median_GeV": 0.00121181,
+      "task": 2,
+      "y_window_GeV": [
+        44.3249,
+        94.3249
+      ]
+    },
+    {
+      "a_mean_GeV": -0.084768,
+      "a_mean_zscore_vs_exact": -0.738,
+      "a_std_GeV": 0.0148,
+      "delta_mean_GeV": -1.00579,
+      "expected_a_std_GeV": 0.014918,
+      "neg_baseline_rows": 8192,
+      "neg_variant_rows": 7636,
+      "out_of_cone_max_GeV": 4.0,
+      "quad_resid_max_abs_GeV": 0.011098,
+      "quad_resid_mean_GeV": -0.001134,
+      "ratio_abs_gt10_rows": 5105,
+      "ratio_formula_max_err": 1.842e-09,
+      "ratio_max": 59.2699,
+      "ratio_min": -11.969,
+      "ratio_neg_rows": 556,
+      "rows": 8192,
+      "se_median_GeV": 0.00162598,
+      "task": 3,
+      "y_window_GeV": [
+        44.3249,
+        94.3249
+      ]
+    }
+  ],
+  "total_abs_ratio_gt10_rows": 12890,
+  "total_neg_baseline_rows": 32768,
+  "total_neg_variant_rows": 28418,
+  "total_ratio_sign_flip_rows": 4350,
+  "total_rows": 32768
+}

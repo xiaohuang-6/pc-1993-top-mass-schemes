@@ -1,0 +1,299 @@
+{
+  "all_zero_residual": true,
+  "checks": [
+    {
+      "description": "2-jettiness threshold expansion 1 - sqrt(1 - 4 mhat^2) = 2 mhat^2 + 2 mhat^4 + 4 mhat^6 + O(mhat^8)",
+      "id": "SYM-01",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (2.2)",
+      "zero_residual": true
+    },
+    {
+      "description": "mJM threshold matches 2-jettiness through O(mhat^4); difference is -4 mhat^6 + O(mhat^8)",
+      "id": "SYM-02",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (2.2),(2.8)",
+      "zero_residual": true
+    },
+    {
+      "description": "sJM linear soft shift: Delta E cancels identically and coefficient of (k_s^+ + k_sbar^-)/Q is sqrt(1 - 4 mhat^2)",
+      "id": "SYM-03",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.51)-(3.52)",
+      "zero_residual": true
+    },
+    {
+      "description": "mJM soft rescaling factor equals (1 + 2 mhat^2)*sqrt(1 - 4 mhat^2) exactly",
+      "id": "SYM-04",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.53)-(3.54)",
+      "zero_residual": true
+    },
+    {
+      "description": "mJM O(mhat^2) soft rescaling vanishes exactly: r_{tau_m, s} = 1 - 6 mhat^4 - 8 mhat^6 + O(mhat^8)",
+      "id": "SYM-05",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (3.54)",
+      "zero_residual": true
+    },
+    {
+      "description": "Vector Born factor R_0^V = (1 + 2 mhat^2) v = 1 - 6 mhat^4 - 8 mhat^6 + O(mhat^8) matches r_{tau_m,s}",
+      "id": "SYM-06",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (A.4)",
+      "zero_residual": true
+    },
+    {
+      "description": "Axial Born factor R_0^A = (1 - 4 mhat^2) v = 1 - 6 mhat^2 + 6 mhat^4 + O(mhat^6)",
+      "id": "SYM-07",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (A.4)",
+      "zero_residual": true
+    },
+    {
+      "description": "Shape-function map derivative g'(z) = (256/3) z^3 exp(-4z)",
+      "id": "SYM-08",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (3.13)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact orthonormality <f_m | f_n> = delta_{mn} for 0 <= m, n <= 3",
+      "id": "SYM-09",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.12)-(3.13)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact closed-form Omega_1 c_0^2 coefficient = 1/2 and all 10 coefficients match printed Eq. (3.15) within 1e-8",
+      "detail": {
+        "max_abs_diff_vs_printed": 4.649302348562608e-09,
+        "terms": {
+          "c0_c0": {
+            "abs_diff": 0.0,
+            "exact": "1/2",
+            "float_20d": "0.50000000000000000000",
+            "printed_eq24": "0.5"
+          },
+          "c0_c1": {
+            "abs_diff": 2.694614884948911e-09,
+            "exact": "35*sqrt(3)/128",
+            "float_20d": "0.47360764269461488495",
+            "printed_eq24": "0.47360764"
+          },
+          "c0_c2": {
+            "abs_diff": 2.5979872208043687e-09,
+            "exact": "113435*sqrt(5)/2519424",
+            "float_20d": "0.10067712740201277920",
+            "printed_eq24": "0.10067713"
+          },
+          "c0_c3": {
+            "abs_diff": 7.724652313765541e-11,
+            "exact": "2962891715*sqrt(7)/82556485632",
+            "float_20d": "0.094954073922753476862",
+            "printed_eq24": "0.094954074"
+          },
+          "c1_c1": {
+            "abs_diff": 1.300614743687446e-10,
+            "exact": "1373147/2519424",
+            "float_20d": "0.54502418013006147437",
+            "printed_eq24": "0.54502418"
+          },
+          "c1_c2": {
+            "abs_diff": 2.3926141989414137e-09,
+            "exact": "3602450215*sqrt(15)/27518828544",
+            "float_20d": "0.50700667239261419894",
+            "printed_eq24": "0.50700667"
+          },
+          "c1_c3": {
+            "abs_diff": 3.794011494795928e-09,
+            "exact": "76407237750378311*sqrt(21)/2799360000000000000",
+            "float_20d": "0.12507928620598850520",
+            "printed_eq24": "0.12507929"
+          },
+          "c2_c2": {
+            "abs_diff": 4.649302348562608e-09,
+            "exact": "55443116257780643191/100776960000000000000",
+            "float_20d": "0.55015666535069765144",
+            "printed_eq24": "0.55015667"
+          },
+          "c2_c3": {
+            "abs_diff": 2.2109888414114518e-10,
+            "exact": "2848964002519974149671*sqrt(35)/33059881728000000000000",
+            "float_20d": "0.50982331022109888414",
+            "printed_eq24": "0.50982331"
+          },
+          "c3_c3": {
+            "abs_diff": 4.117434027384469e-09,
+            "exact": "4158121261053333210765680390699705173741/7536922533166094862552622080000000000000",
+            "float_20d": "0.55170014588256597262",
+            "printed_eq24": "0.55170015"
+          }
+        }
+      },
+      "id": "SYM-10",
+      "residual": "0",
+      "source": "2309.00547v2 Eq. (3.15)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact R-evolution anomalous dimension gamma_n^R = a_{n+1} - 2 sum (n-j) beta_j a_{n-j} through 4 loops",
+      "id": "SYM-11",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (3.1)-(3.2)",
+      "zero_residual": true
+    },
+    {
+      "description": "All-order factorial beta_0/LL renormalon series collapses identically to a_1 R a_s under d/dlnR",
+      "id": "SYM-12",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (3.4),(3.6)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact equivalence of closed-form bhat_{1..4} and recursion Eq. (A.5)",
+      "id": "SYM-13",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (A.4)-(A.5)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact equivalence of closed-form g_{0..3} and recursion Eq. (A.14)",
+      "id": "SYM-14",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (A.13)-(A.14)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact equivalence of S_{0..3} closed form Eq. (A.15) and Pochhammer recursion Eq. (A.18)",
+      "id": "SYM-15",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (A.15),(A.18)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact renormalon sum-rule scale variation S'_0 and S'_1 under R -> R/lam (expanding alpha_s(R) in alpha_s(R/lam))",
+      "detail": {
+        "S2_diff": "0",
+        "S3_diff": "0"
+      },
+      "id": "SYM-16",
+      "residual": "0",
+      "source": "1704.01580v3 Eq. (4.11) (k=0,1)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact renormalon sum-rule scale variation S'_2 and S'_3 match Eq. (4.11) identically",
+      "id": "SYM-17",
+      "residual": "0",
+      "source": "1704.01580v3 Eq. (4.11) (k=2,3)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact bHQET current non-cusp anomalous dimension gamma_v = gamma_B + gamma_S has zero n_f*pi^2 term",
+      "detail": {
+        "gv0": "32/3",
+        "gv1": "-320*nf/27 - 32*pi**2/3 + 64*zeta(3) + 1568/9"
+      },
+      "id": "SYM-18",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (B.8)-(B.9)",
+      "zero_residual": true
+    },
+    {
+      "description": "Fourier transform of 1-loop soft function gives s_{10} = -4 pi^2 / 3 = -13.15947... (proving sign typo in Eq. (B.19))",
+      "detail": {
+        "s10_exact_float": -13.159472534785811,
+        "s12_exact": "-32/3"
+      },
+      "id": "SYM-19",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.10),(B.19)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact gap-1 coefficient d_1^{(1)} = -(32/3) e^{gamma_E} L_R = -18.998106 L_R",
+      "detail": {
+        "d1_gap1_slope": -18.998105791895796,
+        "d1_gap2": -3.936302783299652,
+        "d1_gap3": -8.356685194366946
+      },
+      "id": "SYM-20",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.22),(B.20)-(B.22)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact gap-2/3 to gap-1 scheme conversion d_2^{(1)}(0) - d_2^{(3)}(0) = 28.4888 and gamma_1^{gap} relation",
+      "detail": {
+        "d2_diff_2_1": 50.9199,
+        "d2_diff_3_1": 28.4888,
+        "gamma1_gap2_calc": -34.51755732274145,
+        "gamma1_gap3_calc": 55.69273964696687
+      },
+      "id": "SYM-21",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (5.2),(B.20)-(B.24)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact rational decoupling c2 = 11/72 = 0.152777... and c3 = 564731/124416 - 82043/27648 zeta_3 - (2633/31104) n_l",
+      "detail": {
+        "c2_exact": 0.1527777777777778,
+        "c3_0_exact": 0.9720566866267066,
+        "c3_nl_exact": -0.08465149176954732
+      },
+      "id": "SYM-22",
+      "residual": "0",
+      "source": "1704.01580v3 Eq. (A.7)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact inversion of relativistic Upsilon-expansion m_1S(m_MSR) and m_MSR(m_1S) through O(a_s^3) including dM_B/dm and dL/dm",
+      "id": "SYM-23",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (5.4),(C.4)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact inversion of non-relativistic 1S <-> MSR relation through O(alpha_s^5) (R ~ M_B ~ m alpha_s)",
+      "id": "SYM-24",
+      "residual": "0",
+      "source": "1704.01580v3 Eqs. (5.5),(C.5)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact HQET pseudoscalar-vector splitting m_{B*} - m_B = 2 lambda_2(m_b) / m_b (so lambda_2 = (m_b/2)(m_{B*}-m_B))",
+      "id": "SYM-25",
+      "residual": "0",
+      "source": "2607.24935v2 Eqs. (3.3),(3.13)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact HQET subtraction cancels bar_Lambda identically; bar_Lambda = m_B - m_b + (lambda_1 + 3 lambda_2)/(2 m_b) (no +m_t!)",
+      "detail": {
+        "bar_Lambda_formula": "(lam1 + 3*lam2b + 2*mb*(mB - mb))/(2*mb)"
+      },
+      "id": "SYM-26",
+      "residual": "0",
+      "source": "2607.24935v2 Eqs. (3.2)-(3.6)",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact toy Wb reconstruction Jacobian expansion r(E_b + dE) - m = dE - dE^2/(2m) + dE^3/(2m^2) - 5 dE^4/(8m^3) + O(dE^5)",
+      "id": "SYM-27",
+      "residual": "0",
+      "source": "jobs/PC-1993/solve.cpp lines 20-21",
+      "zero_residual": true
+    },
+    {
+      "description": "Exact NLO fixed-order invariance: At_tilde + At_ns = At_C and Bp_tilde + Bp_ns = Bp_C for all (xi_A1, xi_B1)",
+      "id": "SYM-28",
+      "residual": "0",
+      "source": "2309.00547v2 Eqs. (3.60)-(3.61),(3.64)",
+      "zero_residual": true
+    }
+  ],
+  "passing_zero_residual": 28,
+  "total_checks": 28
+}

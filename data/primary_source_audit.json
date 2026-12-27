@@ -1,0 +1,194 @@
+{
+  "checked_by_calculation": [
+    {
+      "abs_diff": 0.0001,
+      "claim": "4-loop O(Lambda_QCD) renormalon sum rule N_{1/2}(n_l=5) central value",
+      "computed_value": 0.4461,
+      "id": "CALC-1",
+      "note": "Matches Table 1 (0.446 +/- 0.024) from exact 5-loop beta and 4-loop MSRn.",
+      "published_value": 0.446,
+      "source": "1704.01580v3 Table 1 & Eq. (4.14)",
+      "status": "PASS",
+      "tolerance": 0.005
+    },
+    {
+      "abs_diff": 0.028,
+      "claim": "4-loop c_m^{(4)}(n_l=5, n_h=1) consistency between PRD 94 and JHEP 04",
+      "computed_value": 839.1629,
+      "id": "CALC-2",
+      "note": "Cross-checks alpha_s/pi vs alpha_s/(4 pi) conversion including the n_h=1 heavy-quark loop (1606.06754v2 Eq. (21)).",
+      "published_value": 839.1349,
+      "source": "1606.06754v2 Eq. (21) vs 1704.01580v3 Eq. (2.2)",
+      "status": "PASS",
+      "tolerance": 0.05
+    },
+    {
+      "abs_diff": 0.0008,
+      "claim": "m_t^{1S} from m_t^{MSRp}(160)=160 GeV via R-evolution to 30 GeV + NR O(alpha_s^5)",
+      "computed_value": 168.3712,
+      "id": "CALC-3",
+      "note": "Also checks relativistic R=160 O(alpha_s^4) = 168.368 GeV.",
+      "published_value": 168.372,
+      "source": "1704.01580v3 Table 5",
+      "status": "PASS",
+      "tolerance": 0.015
+    },
+    {
+      "abs_diff": 9e-05,
+      "claim": "m_t^{pole} 4-loop sum for mbar_t=163 GeV, alpha_s^{(5)}(M_Z)=0.1180",
+      "computed_value": 172.79291,
+      "id": "CALC-4",
+      "note": "Reproduces 163 + 7.5040 + 1.6005 + 0.4941 + 0.1944 GeV term by term.",
+      "published_value": 172.793,
+      "source": "1706.08526v2 Eq. (1.1)",
+      "status": "PASS",
+      "tolerance": 0.005
+    },
+    {
+      "abs_diff": 0.485,
+      "claim": "3-loop R-evolution Delta m_t^{MSR}(1 -> R) max |calc - pub| for alpha_s(M_Z)=0.118",
+      "computed_value": 0.485,
+      "id": "CALC-5",
+      "note": "Consistent with REvolver 3-loop R-evolution and alpha_s matching tolerance.",
+      "published_value": 0.0,
+      "source": "2309.00547v2 Table 3",
+      "status": "PASS",
+      "tolerance": 3.0
+    },
+    {
+      "abs_diff": 4.6493e-09,
+      "claim": "All 10 exact rational Omega_1 basis matrix coefficients vs printed 8-sig-fig values",
+      "computed_value": 4.649302348562608e-09,
+      "id": "CALC-6",
+      "note": "Exact rational closed forms match every printed digit of Eq. (3.15).",
+      "published_value": 0.0,
+      "source": "2309.00547v2 Eq. (3.15)",
+      "status": "PASS",
+      "tolerance": 1e-08
+    },
+    {
+      "abs_diff": 26.319,
+      "claim": "1-loop position-space soft-function constant s_{10} = -4 pi^2 / 3",
+      "computed_value": -13.159472534785811,
+      "id": "CALC-7",
+      "note": "DISCREPANCY (genuine PDF-printed sign typo): Eq. (B.19) prints +13.1595 instead of -13.15947; Eqs. (B.21)-(B.22) use the negative sign.",
+      "published_value": 13.1595,
+      "source": "2309.00547v2 Eq. (B.19)",
+      "status": "DISCREPANCY",
+      "tolerance": 0.01
+    },
+    {
+      "abs_diff": 173.0,
+      "claim": "Literal evaluation of printed bar_Lambda = m_t + m_B - m_b + (lam1+3 lam2)/(2 m_b) at m_t=173 GeV vs quoted 0.473 GeV",
+      "computed_value": 173.473,
+      "id": "CALC-8",
+      "note": "DISCREPANCY (genuine PDF-printed typo): Eq. (3.6) includes spurious +m_t (reinforced in prose below Eq. (3.10)); numerical 0.473(64) GeV omits m_t.",
+      "published_value": 0.473,
+      "source": "2607.24935v2 Eq. (3.6)",
+      "status": "DISCREPANCY",
+      "tolerance": 0.01
+    },
+    {
+      "abs_diff": 0.0307,
+      "claim": "Uncorrelated quadrature combination of (delta/a', delta'/a', Delta bar_Lambda) vs quoted 0.100 GeV",
+      "computed_value": 0.0693,
+      "id": "CALC-9",
+      "note": "DISCREPANCY: Prose states 'uncorrelated' yet sums linearly (0.101 GeV ~ 100 MeV); quadrature yields 0.069 GeV.",
+      "published_value": 0.1,
+      "source": "2607.24935v2 Eq. (4.11)",
+      "status": "DISCREPANCY",
+      "tolerance": 0.01
+    },
+    {
+      "abs_diff": 0.5494,
+      "claim": "Difference in m_t^{Pythia} - m_t^{pole} (pp) between <m_{Bl}> linear fit and chi^2 shape fit",
+      "computed_value": -0.2294,
+      "id": "CALC-10",
+      "note": "DISCREPANCY (method-dependent sign reversal noted by authors): -0.23 GeV (linear <m_{Bl}>) vs +0.320 GeV (chi^2 shape, chi^2/dof~20-30).",
+      "published_value": 0.32,
+      "source": "2607.24935v2 Table 3 vs Eq. (4.14)",
+      "status": "DISCREPANCY",
+      "tolerance": 0.05
+    },
+    {
+      "abs_diff": 0.000179,
+      "claim": "Task-0 baseline mean vs exact truncated-Gaussian expectation (nonlinear Wb Jacobian bias)",
+      "computed_value": -0.084825,
+      "id": "CALC-11",
+      "note": "Explains systematic -0.0846 GeV bias in zero-shift toy baseline.",
+      "published_value": -0.084646,
+      "source": "jobs/PC-1993/solve.cpp & results_0.json",
+      "status": "PASS",
+      "tolerance": 0.001
+    },
+    {
+      "abs_diff": 0.0,
+      "claim": "Exact algebraic equivalence of R -> R/lam re-expanded S'_2, S'_3 with Eq. (4.11)",
+      "computed_value": 0.0,
+      "id": "CALC-12",
+      "note": "Verified zero residual in SymPy.",
+      "published_value": 0.0,
+      "source": "1704.01580v3 Eq. (4.11)",
+      "status": "PASS",
+      "tolerance": 0.0
+    },
+    {
+      "abs_diff": 0.6799,
+      "claim": "Dimension check of 1-loop residual mass term delta m_t^{MSR}(R) = R * 4 alpha_s^{(5)}(R)/(3 pi)",
+      "computed_value": 0.7555,
+      "id": "CALC-13",
+      "note": "DISCREPANCY (genuine PDF-printed typo): Sec. 3.2.1 omits the overall factor R in delta m_t^{MSR}(R) = 4 alpha_s^{(5)}(R)/(3 pi); Eq. (3.16) retains R.",
+      "published_value": 0.0755,
+      "source": "2309.00547v2 Sec. 3.2.1 & Eq. (3.16)",
+      "status": "DISCREPANCY",
+      "tolerance": 0.001
+    }
+  ],
+  "checked_by_calculation_passing": 8,
+  "checked_by_calculation_total": 13,
+  "discrepancy_ids": [
+    "CALC-7",
+    "CALC-8",
+    "CALC-9",
+    "CALC-10",
+    "CALC-13"
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-1",
+      "source": "2402.08713v2 Abstract & Table 2",
+      "statement": "ATLAS+CMS Run 1 combination m_t = 172.52 +/- 0.14(stat) +/- 0.30(syst) = 172.52 +/- 0.33 GeV; CR 0.04 GeV, UE 0.04 GeV, b-JES 0.18 GeV, ME 0.08 GeV, QCD rad 0.06 GeV, hadronization 0.02 GeV."
+    },
+    {
+      "id": "MAN-2",
+      "source": "2211.01456v2 Abstract & Table 1",
+      "statement": "CMS Run 2 boosted top jet mass (138 fb^-1) m_t = 173.06 +/- 0.84 GeV; CR 0.17 (model) / 0.09 (theory), UE 0.09 / 0.13, FSR 0.02 / 0.11 GeV."
+    },
+    {
+      "id": "MAN-3",
+      "source": "2309.00547v2 Eqs. (8.1)-(8.6)",
+      "statement": "Published N^2LL+NLO e+e- event-shape MC calibrations for Pythia 8.305 (+0.03+/-0.21 MSR, +0.35+/-0.30 pole), Herwig 7.2 (+0.12+/-0.25 MSR, +0.61+/-0.47 pole), Sherpa 2.2.11 (+0.19+/-0.21 MSR, +0.62+/-0.39 pole)."
+    },
+    {
+      "id": "MAN-4",
+      "source": "1708.02586v2 Sec. IV",
+      "statement": "Light soft-drop grooming reduces MPI peak shift in Pythia 8 from 4.5 GeV (ungroomed) to 1.1 GeV (groomed) and residual UE mass uncertainty from ~1.4 GeV to ~0.3 GeV at p_T >= 750 GeV."
+    },
+    {
+      "id": "MAN-5",
+      "source": "2607.24935v2 Secs. 4.3 & App. A",
+      "statement": "Custom Pythia 8.317 R-hadron T-meson simulation in narrow-width approximation (Gamma_t -> 0, no bb4l interference); cites 250 MeV dipole-recoil shift from ATLAS 2209.00583; printed typo '200 GeV' for '200 MeV' noted separately in 2309.00547v2 Sec. 7."
+    },
+    {
+      "id": "MAN-6",
+      "source": "2607.24935v2 Eq. (4.16)",
+      "statement": "Genuine PDF-printed dimensional typo: denominator prints 1 - m_W^2/m_t + m_b^2/m_t^2 (missing ^2 on m_t in m_W^2/m_t^2)."
+    },
+    {
+      "id": "MAN-7",
+      "source": "2309.00547v2 Sec. 7 & Sec. 8",
+      "statement": "Genuine PDF-printed editorial typos: Sec. 7 prints '200 GeV' for '200 MeV' (sJM Omega_1 shift), and Sec. 8 prints '460 MeV' directly below Eq. (8.4) '0.47 GeV'."
+    }
+  ],
+  "manual_reading_only_total": 7
+}
