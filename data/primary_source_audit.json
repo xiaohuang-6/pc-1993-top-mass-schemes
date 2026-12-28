@@ -156,18 +156,18 @@
   "manual_reading_only": [
     {
       "id": "MAN-1",
-      "source": "2402.08713v2 Abstract & Table 2",
-      "statement": "ATLAS+CMS Run 1 combination m_t = 172.52 +/- 0.14(stat) +/- 0.30(syst) = 172.52 +/- 0.33 GeV; CR 0.04 GeV, UE 0.04 GeV, b-JES 0.18 GeV, ME 0.08 GeV, QCD rad 0.06 GeV, hadronization 0.02 GeV."
+      "source": "2402.08713v2 Abstract, Table 2 & Tables A.2-A.3",
+      "statement": "ATLAS+CMS Run 1 (7 & 8 TeV, up to 5 & 20 fb^-1) combination of 15 measurements (6 ATLAS + 9 CMS: dilepton, lepton+jets, all-jets, single-top t-channel, J/psi, secondary vertex; POWHEG+PYTHIA6 for ATLAS and MADGRAPH5+PYTHIA6 for CMS): m_t = 172.52 +/- 0.14(stat) +/- 0.30(syst) = 172.52 +/- 0.33 GeV; experimental extraction impacts CR 0.04, UE 0.04, b-JES 0.18, ME 0.08, QCD rad 0.06, hadronization 0.02 GeV."
     },
     {
       "id": "MAN-2",
       "source": "2211.01456v2 Abstract & Table 1",
-      "statement": "CMS Run 2 boosted top jet mass (138 fb^-1) m_t = 173.06 +/- 0.84 GeV; CR 0.17 (model) / 0.09 (theory), UE 0.09 / 0.13, FSR 0.02 / 0.11 GeV."
+      "statement": "CMS Run 2 boosted top jet mass (138 fb^-1, l+jets large-R XCone jet p_T > 400 GeV, POWHEGv2+PYTHIA 8.212 CUETP8M2T4 [2016] / 8.230 CP5 [2017-2018]): m_t = 173.06 +/- 0.84 GeV; CR 0.17 (model) / 0.09 (theory), UE 0.09 (model) / 0.13 (theory), FSR 0.02 (model) / 0.11 (theory) GeV; no separate shower-recoil variation is quoted in Table 1."
     },
     {
       "id": "MAN-3",
-      "source": "2309.00547v2 Eqs. (8.1)-(8.6)",
-      "statement": "Published N^2LL+NLO e+e- event-shape MC calibrations for Pythia 8.305 (+0.03+/-0.21 MSR, +0.35+/-0.30 pole), Herwig 7.2 (+0.12+/-0.25 MSR, +0.61+/-0.47 pole), Sherpa 2.2.11 (+0.19+/-0.21 MSR, +0.62+/-0.39 pole)."
+      "source": "2309.00547v2 Eqs. (8.1)-(8.6) & App. D",
+      "statement": "Published N^2LL+NLO e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV) event-shape MC calibrations for Pythia 8.305 Monash 2013 Tune:ee=7 (+0.03+/-0.21 MSR, +0.35+/-0.30 pole), Herwig 7.2.1 default (+0.12+/-0.25 MSR, +0.61+/-0.47 pole), Sherpa 2.2.11 default (+0.19+/-0.21 MSR, +0.62+/-0.39 pole)."
     },
     {
       "id": "MAN-4",

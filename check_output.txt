@@ -1,12 +1,13 @@
 PY_O_REFUSED=True
+PYTHONOPTIMIZE_REFUSED=True
 PYC_COUNT_BEFORE=0
 MANIFEST_OK=17/17
 CPP17_ZERO_WARNING_BUILD=OK
 SYMBOLIC_PROOFS_OK checks=28/28 all_zero_residual=True
-ARB_MASS_OK dps=80 arb=50 N12_nl5=0.4461 m1S_R30=168.371 tab3_max=0.48MeV run1_mbar=162.699GeV bmns_rem=0.253 hlp_lam3=0.2534 cpp_as_diff=1.83e-15 cpp_toy_diff=3.12e-11
+ARB_MASS_OK dps=80 arb=50 N12_nl5=0.4461 m1S_R30=168.371 tab3_max=0.48MeV run1_mbar_cond=162.699GeV cms_fsr=0.11 cms_rec_proxy_q=0.4325 pp_0p5=OPEN bmns_rem=0.253 hlp_lam3=0.2534 cpp_as_diff=1.83e-15 cpp_toy_diff=3.12e-11
 ARCHIVE_AUDIT_OK rows=32768 neg_base=32768 jac_bias=-0.084555GeV ratio_flips=4350 abs_gt10=12890 max_qres=0.01110GeV
 PRIMARY_AUDIT_OK calc=8/13 discrepancies=['CALC-7', 'CALC-8', 'CALC-9', 'CALC-10', 'CALC-13'] manual_only=7
-TAMPER_TESTS_REJECTED=22/22
+TAMPER_TESTS_REJECTED=26/26
 LEAK_HITS=0
 PYC_COUNT_AFTER=0
 ALL_CHECKS_PASSED

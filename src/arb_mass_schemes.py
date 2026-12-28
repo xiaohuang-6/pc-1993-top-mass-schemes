@@ -13,10 +13,15 @@ Computes:
      1605.03609v2 Eq. (1), Tables 1-2 & Eqs. (26)/(32)/(35); 2309.00547v2 Table 3.
   4. O(Lambda_QCD) renormalon sum rule N_{1/2}(n_l) & asymptotic a_5..a_9 and
      BMNS c_5..c_15 remainder + ambiguity decomposition.
-  5. Calibration translation of m_t^MC (Pythia 8.305, Herwig 7.2, Sherpa 2.2.11,
-     ATLAS+CMS Run 1, PDG 2024, CMS boosted jet mass) to MSR(R), MSbar, PS, 1S,
-     and pole mass, plus full uncertainty decomposition answering the <0.5 GeV
-     interpretation question.
+  5. Calibration translation of m_t^MC: exact e+e- 2-jettiness calibrations
+     (Pythia 8.305 Monash 2013, Herwig 7.2.1 default, Sherpa 2.2.11 default;
+     2309.00547v2) separated strictly from illustrative conditional LHC pp
+     scenarios (ATLAS+CMS Run 1 combination of 15 measurements [2402.08713v2],
+     PDG 2024 direct world avg, CMS Run 2 boosted jet mass [2211.01456v2] with
+     Table 1 FSR separated from recoil variation, and light soft-drop target
+     [1708.02586v2]). Distinguishes Step A (MC->MSR(1 GeV) calibration) from
+     Step B (perturbative MSR(1 GeV)->MSbar conversion), leaves the LHC <0.5 GeV
+     question explicitly OPEN, and includes conditional e+e- offset sensitivity.
   6. 50-digit Arb check of 2309.00547v2 Eq. (3.15) Omega_1 matrix, HQET
      2607.24935v2 Eqs. (3.6), (3.13), (4.4)-(4.11), and toy PC-1993 Wb integrals.
   7. Cross-check against compiled zero-warning ISO C++17 binary.
@@ -727,18 +732,79 @@ def compute_all(repo_root: pathlib.Path) -> dict:
     mt_pole_pp_172p5 = (app / appT) * 172.5 + (bpp - bppT) / appT - LamBar_p
     mt_pole_ee_172p5 = (aee / aeeT) * 172.5 + (bee - beeT) / aeeT - LamBar_p
 
-    # 10. MASTER PC-1993 translation table: m_t^MC -> MSR(1, 1.3, 2, 5, 20, 80, mbar), MSbar, PS(20), 1S, pole
-    def translate_mc_to_schemes(name: str, mt_mc: float, mc_err: float, shift_msr1: float, shift_err: float, pp_extra_err: float, cr_err: float, recoil_err: float, ue_err: float) -> dict:
+    # 10. MASTER PC-1993 translation table: strictly separates e+e- calibrations
+    #     from conditional LHC pp scenarios, and Step A (MC -> MSR(1 GeV) calibration)
+    #     from Step B (certified 4-loop perturbative MSR(1 GeV) -> MSbar conversion).
+    def corr_combine(parts: list, rho: float) -> float:
+        s1 = sum(parts)
+        s2 = sum(x * x for x in parts)
+        return math.sqrt(max(0.0, (1.0 - rho) * s2 + rho * s1 * s1))
+
+    # Cross-check CMS Run 2 (2211.01456v2) Table 1 quadrature subtotals
+    cms_exp_q = math.sqrt(0.38**2 + 0.37**2 + 0.26**2 + 0.09**2 + 0.08**2 + 0.07**2 + 0.01**2 + 0.01**2)
+    cms_mod_q = math.sqrt(0.41**2 + 0.17**2 + 0.09**2 + 0.09**2 + 0.08**2 + 0.02**2 + 0.02**2)
+    cms_thy_q = math.sqrt(0.13**2 + 0.11**2 + 0.10**2 + 0.09**2 + 0.04**2 + 0.04**2)
+    cms_tot_q = math.sqrt(0.61**2 + 0.47**2 + 0.23**2 + 0.24**2)
+    assert abs(round(cms_exp_q, 2) - 0.61) < 1e-12
+    assert abs(round(cms_mod_q, 2) - 0.47) < 1e-12
+    assert abs(round(cms_thy_q, 2) - 0.22) <= 0.01  # Table 1 quotes 0.23 GeV (bin-level correlations)
+    assert abs(round(cms_tot_q, 2) - 0.84) < 1e-12
+    cms_table1_check = {
+        "exp_quad_GeV": round(cms_exp_q, 4),
+        "exp_pub_GeV": 0.61,
+        "model_quad_GeV": round(cms_mod_q, 4),
+        "model_pub_GeV": 0.47,
+        "theory_quad_uncorr_GeV": round(cms_thy_q, 4),
+        "theory_pub_GeV": 0.23,
+        "total_quad_from_subtotals_GeV": round(cms_tot_q, 4),
+        "total_pub_GeV": 0.84,
+        "fsr_model_GeV": 0.02,
+        "fsr_theory_GeV": 0.11,
+        "recoil_variation_in_Table1": False,
+    }
+
+    UNMODELED_PP_VARIATIONS = [
+        "selection_specific_shower_cutoff_Q0",
+        "hadronization_model_and_tune_variation",
+        "selection_specific_recoil_scheme_variation",
+        "finite_width_bb4l_offshell_interference",
+        "generator_shower_tune_mismatch_vs_ee_2309_00547",
+        "inter_source_correlation_matrix",
+    ]
+
+    def translate_mc_to_schemes(
+        name: str,
+        mt_mc: float,
+        mc_err: float,
+        shift_msr1: float,
+        shift_err: float,
+        pp_extra_err: float,
+        cr_err: float,
+        fsr_theory_err: float,
+        recoil_err: float,
+        ue_err: float,
+        *,
+        is_pp_scenario: bool,
+        mc_stack_and_observable: str,
+        assumed_ee_offset_label: str,
+        recoil_note: str,
+        unmodeled_variations: list,
+    ) -> dict:
         m_msr1 = mp.mpf(str(mt_mc - shift_msr1))
         mbar, dm_1_mbar, match_65 = msrn_to_msbar_self_consistent(m_msr1, mp.mpf(1), as_mZ_0118, mZ_hlp, 4)
-        # Alpha_s uncertainty: +-0.0010 (PDG 2024)
+        # Step B perturbative conversion uncertainties: alpha_s(M_Z) +-0.0010 (PDG 2024),
+        # 4-loop R-evolution scale variation lam in [0.5, 2.0], and 4-loop a_4(5,0) coeff uncertainty.
         mbar_p, _, _ = msrn_to_msbar_self_consistent(m_msr1, mp.mpf(1), mp.mpf("0.1190"), mZ_hlp, 4)
         mbar_m, _, _ = msrn_to_msbar_self_consistent(m_msr1, mp.mpf(1), mp.mpf("0.1170"), mZ_hlp, 4)
         d_mbar_as = 0.5 * abs(float(mbar_p - mbar_m))
-        # R-evolution scale variation lam in [0.5, 2.0] at 4-loop
         dm_lo = delta_msr(as_mZ_0118, mZ_hlp, mp.mpf(1), mbar, 5, a50_list, 4, 5, mp.mpf("0.5"))
         dm_hi = delta_msr(as_mZ_0118, mZ_hlp, mp.mpf(1), mbar, 5, a50_list, 4, 5, mp.mpf("2.0"))
         d_mbar_Rscale = 0.5 * abs(float(dm_hi - dm_lo))
+        a50_hi = list(a50_list[:3]) + [a50_list[3] + a50[4]]
+        a50_lo = list(a50_list[:3]) + [a50_list[3] - a50[4]]
+        dm_a4_hi = delta_msr(as_mZ_0118, mZ_hlp, mp.mpf(1), mbar, 5, a50_hi, 4, 5)
+        dm_a4_lo = delta_msr(as_mZ_0118, mZ_hlp, mp.mpf(1), mbar, 5, a50_lo, 4, 5)
+        d_mbar_a4 = 0.5 * abs(float(dm_a4_hi - dm_a4_lo))
         # Other MSR scales
         msr_scales = {}
         for Rs in ["1.3", "2.0", "5.0", "20.0", "80.0"]:
@@ -770,10 +836,28 @@ def compute_all(repo_root: pathlib.Path) -> dict:
         as_mbar_6 = decouple_alpha_s(run_alpha_s(as_mZ_0118, mZ_hlp, mbar, 5, 5), 5, "up")
         m_pole_4L = float(mbar * (1 + sum(a51[k] * (as_mbar_6 / (4 * mp.pi))**(k + 1) for k in range(4))))
         m_pole_allord_est = m_pole_4L + 0.304  # BMNS 1605.03609v2 Eq. (5.1)
-        interp_msr_quad = math.sqrt(shift_err**2 + pp_extra_err**2 + cr_err**2 + recoil_err**2 + ue_err**2 + d_mbar_Rscale**2 + d_mbar_as**2)
-        interp_msr_lin = shift_err + pp_extra_err + cr_err + recoil_err + ue_err + d_mbar_Rscale + d_mbar_as
+
+        step_a_parts = [shift_err, pp_extra_err, cr_err, fsr_theory_err, recoil_err, ue_err]
+        step_b_parts = [d_mbar_Rscale, d_mbar_as, d_mbar_a4]
+        all_parts = step_a_parts + step_b_parts
+
+        step_a_q0 = corr_combine(step_a_parts, 0.0)
+        step_a_q05 = corr_combine(step_a_parts, 0.5)
+        step_a_q1 = corr_combine(step_a_parts, 1.0)
+        step_b_q0 = corr_combine(step_b_parts, 0.0)
+        step_b_q1 = corr_combine(step_b_parts, 1.0)
+        tot_q0 = corr_combine(all_parts, 0.0)
+        tot_q05 = corr_combine(all_parts, 0.5)
+        tot_q1 = corr_combine(all_parts, 1.0)
+        question_status = "OPEN" if is_pp_scenario else "YES_ee_2jettiness_only"
+
         return {
             "label": name,
+            "is_pp_scenario": is_pp_scenario,
+            "conditional_on_assumed_ee_offset": is_pp_scenario,
+            "assumed_ee_offset_GeV": shift_msr1,
+            "assumed_ee_offset_source": assumed_ee_offset_label,
+            "mc_stack_and_observable": mc_stack_and_observable,
             "m_t_MC_GeV": mt_mc,
             "m_t_MC_exp_err_GeV": mc_err,
             "m_t_MSR_1GeV": round(float(m_msr1), 4),
@@ -788,29 +872,144 @@ def compute_all(repo_root: pathlib.Path) -> dict:
             "match_6to5_GeV": round(float(match_65), 4),
             "d_mbar_alpha_s_GeV": round(d_mbar_as, 4),
             "d_mbar_Rscale_4L_GeV": round(d_mbar_Rscale, 4),
-            "interp_budget_MSR_to_MSbar": {
+            "d_mbar_a4_4L_coeff_GeV": round(d_mbar_a4, 4),
+            "step_A_MSR_calibration": {
+                "status": "illustrative_pp_scenario_unvalidated" if is_pp_scenario else "calibrated_ee_2jettiness_only",
                 "ee_calibration_GeV": shift_err,
-                "pp_non_ee_residual_GeV": pp_extra_err,
+                "pp_non_ee_residual_placeholder_GeV": pp_extra_err,
                 "color_reconnection_GeV": cr_err,
-                "dipole_recoil_GeV": recoil_err,
+                "fsr_theory_GeV": fsr_theory_err,
+                "recoil_variation_GeV": recoil_err,
+                "recoil_variation_included": (recoil_err > 0.0) if is_pp_scenario else False,
+                "recoil_note": recoil_note,
                 "ue_mpi_GeV": ue_err,
+                "unmodeled_variations": unmodeled_variations,
+                "quadrature_rho0_GeV": round(step_a_q0, 4),
+                "corr_rho0p5_GeV": round(step_a_q05, 4),
+                "linear_rho1_GeV": round(step_a_q1, 4),
+            },
+            "step_B_perturbative_MSR_to_MSbar": {
+                "status": "certified_4L_perturbative",
                 "R_scale_4L_GeV": round(d_mbar_Rscale, 4),
                 "alpha_s_0p0010_GeV": round(d_mbar_as, 4),
-                "quadrature_total_GeV": round(interp_msr_quad, 4),
-                "linear_envelope_GeV": round(interp_msr_lin, 4),
-                "below_0p5_GeV_quadrature": interp_msr_quad < 0.5,
+                "a4_4L_coeff_err_GeV": round(d_mbar_a4, 4),
+                "quadrature_rho0_GeV": round(step_b_q0, 4),
+                "linear_rho1_GeV": round(step_b_q1, 4),
+            },
+            "combined_MC_to_MSbar": {
+                "quadrature_rho0_GeV": round(tot_q0, 4),
+                "corr_rho0p5_GeV": round(tot_q05, 4),
+                "linear_rho1_GeV": round(tot_q1, 4),
+                "question_below_0p5_GeV": question_status,
             },
         }
 
     translations = [
-        translate_mc_to_schemes("Pythia 8.305 (e+e- 2-jettiness, 2309.00547v2)", 173.00, 0.0, 0.03, 0.21, 0.0, 0.0, 0.0, 0.0),
-        translate_mc_to_schemes("Herwig 7.2 (e+e- 2-jettiness, 2309.00547v2)", 173.00, 0.0, 0.12, 0.25, 0.0, 0.0, 0.0, 0.0),
-        translate_mc_to_schemes("Sherpa 2.2.11 (e+e- 2-jettiness, 2309.00547v2)", 173.00, 0.0, 0.19, 0.21, 0.0, 0.0, 0.0, 0.0),
-        translate_mc_to_schemes("ATLAS+CMS Run 1 direct Wb/l+j (2402.08713v2, Pythia calib)", 172.52, 0.33, 0.03, 0.21, 0.15, 0.17, 0.25, 0.30),
-        translate_mc_to_schemes("PDG 2024 direct world avg (Pythia calib)", 172.56, 0.31, 0.03, 0.21, 0.15, 0.17, 0.25, 0.30),
-        translate_mc_to_schemes("CMS Run 2 boosted jet mass (2211.01456v2, Pythia calib)", 173.06, 0.84, 0.03, 0.21, 0.10, 0.17, 0.11, 0.13),
-        translate_mc_to_schemes("ATLAS+CMS Run 1 (light-soft-drop target scenario, 1708.02586v2)", 172.52, 0.33, 0.03, 0.21, 0.0, 0.09, 0.10, 0.30),
+        translate_mc_to_schemes(
+            "Pythia 8.305 (e+e- 2-jettiness, 2309.00547v2)",
+            173.00, 0.0, 0.03, 0.21, 0.0, 0.0, 0.0, 0.0, 0.0,
+            is_pp_scenario=False,
+            mc_stack_and_observable="Pythia 8.305, Monash 2013 (Tune:ee=7), e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+            assumed_ee_offset_label="2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV",
+            recoil_note="Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Pythia 8.305 shower).",
+            unmodeled_variations=[],
+        ),
+        translate_mc_to_schemes(
+            "Herwig 7.2.1 (e+e- 2-jettiness, 2309.00547v2)",
+            173.00, 0.0, 0.12, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0,
+            is_pp_scenario=False,
+            mc_stack_and_observable="Herwig 7.2.1, default tune, e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+            assumed_ee_offset_label="2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV",
+            recoil_note="Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Herwig 7.2.1 shower).",
+            unmodeled_variations=[],
+        ),
+        translate_mc_to_schemes(
+            "Sherpa 2.2.11 (e+e- 2-jettiness, 2309.00547v2)",
+            173.00, 0.0, 0.19, 0.21, 0.0, 0.0, 0.0, 0.0, 0.0,
+            is_pp_scenario=False,
+            mc_stack_and_observable="Sherpa 2.2.11, default tune, e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+            assumed_ee_offset_label="2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV",
+            recoil_note="Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Sherpa 2.2.11 shower).",
+            unmodeled_variations=[],
+        ),
+        translate_mc_to_schemes(
+            "ATLAS+CMS Run 1 combination of 15 measurements (2402.08713v2) — conditional pp scenario",
+            172.52, 0.33, 0.03, 0.21, 0.15, 0.17, 0.0, 0.25, 0.30,
+            is_pp_scenario=True,
+            mc_stack_and_observable="15 Run 1 measurements (6 ATLAS + 9 CMS: dilepton, l+jets, all-jets, single-top t-ch, J/psi, sec. vertex); POWHEG+PYTHIA6 (ATLAS), MADGRAPH5+PYTHIA6 (CMS)",
+            assumed_ee_offset_label="Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for Run 1 stack)",
+            recoil_note="External ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A): 0.25 GeV (illustrative).",
+            unmodeled_variations=UNMODELED_PP_VARIATIONS,
+        ),
+        translate_mc_to_schemes(
+            "PDG 2024 direct world avg — conditional pp scenario",
+            172.56, 0.31, 0.03, 0.21, 0.15, 0.17, 0.0, 0.25, 0.30,
+            is_pp_scenario=True,
+            mc_stack_and_observable="Heterogeneous direct LHC+Tevatron combination (multiple generators/showers/tunes)",
+            assumed_ee_offset_label="Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for direct world avg)",
+            recoil_note="External ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A): 0.25 GeV (illustrative).",
+            unmodeled_variations=UNMODELED_PP_VARIATIONS,
+        ),
+        translate_mc_to_schemes(
+            "CMS Run 2 boosted jet mass (2211.01456v2) — conditional scenario (Table 1 FSR, no recoil proxy)",
+            173.06, 0.84, 0.03, 0.21, 0.10, 0.17, 0.11, 0.0, 0.13,
+            is_pp_scenario=True,
+            mc_stack_and_observable="l+jets large-R XCone jet mass (pT>400 GeV, 138 fb^-1); POWHEGv2+PYTHIA 8.212 CUETP8M2T4 (2016) / 8.230 CP5 (2017-2018)",
+            assumed_ee_offset_label="Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for CMS boosted stack)",
+            recoil_note="0.11 GeV is CMS Table 1 particle-level FSR (NOT recoil). No recoil variation is reported in 2211.01456v2 Table 1; omitted here.",
+            unmodeled_variations=UNMODELED_PP_VARIATIONS,
+        ),
+        translate_mc_to_schemes(
+            "CMS Run 2 boosted jet mass (2211.01456v2) — conditional scenario (Table 1 FSR + separate 0.25 GeV recoil proxy)",
+            173.06, 0.84, 0.03, 0.21, 0.10, 0.17, 0.11, 0.25, 0.13,
+            is_pp_scenario=True,
+            mc_stack_and_observable="l+jets large-R XCone jet mass (pT>400 GeV, 138 fb^-1); POWHEGv2+PYTHIA 8.212 CUETP8M2T4 (2016) / 8.230 CP5 (2017-2018)",
+            assumed_ee_offset_label="Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for CMS boosted stack)",
+            recoil_note="0.11 GeV is CMS Table 1 particle-level FSR. Separate 0.25 GeV entry is an external ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A), NOT measured for boosted XCone jet mass.",
+            unmodeled_variations=UNMODELED_PP_VARIATIONS,
+        ),
+        translate_mc_to_schemes(
+            "ATLAS+CMS Run 1 (15 measurements, light-soft-drop target scenario, 1708.02586v2)",
+            172.52, 0.33, 0.03, 0.21, 0.0, 0.09, 0.0, 0.10, 0.30,
+            is_pp_scenario=True,
+            mc_stack_and_observable="Prospective light soft-drop boosted jet mass at pT>=750 GeV (1708.02586v2 Sec. IV); illustrative target only",
+            assumed_ee_offset_label="Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for pp groomed observable)",
+            recoil_note="Illustrative 0.10 GeV recoil control target (not yet demonstrated by a pp-native calibration).",
+            unmodeled_variations=UNMODELED_PP_VARIATIONS,
+        ),
     ]
+
+    # 10b. Conditional offset sensitivity for pp inputs across published e+e- calibration offsets
+    offset_refs = [
+        ("zero_offset_ref", 0.00, "Zero offset reference: m_t^MSR(1) = m_t^MC"),
+        ("Pythia_8p305_2309_Eq8p1", 0.03, "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"),
+        ("Herwig_7p2p1_2309_Eq8p3", 0.12, "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"),
+        ("Pythia_8p205_1608_prior", 0.18, "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"),
+        ("Sherpa_2p2p11_2309_Eq8p5", 0.19, "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"),
+    ]
+    conditional_sensitivity = {}
+    for key_lbl, mt_in in [("ATLAS_CMS_Run1_15meas_172p52", 172.52), ("CMS_Run2_boosted_173p06", 173.06)]:
+        rows_sens = []
+        mbar_ref_003 = None
+        for tag, off, src_lbl in offset_refs:
+            m_msr1 = mp.mpf(str(mt_in - off))
+            mbar_s, _, _ = msrn_to_msbar_self_consistent(m_msr1, mp.mpf(1), as_mZ_0118, mZ_hlp, 4)
+            if tag == "Pythia_8p305_2309_Eq8p1":
+                mbar_ref_003 = float(mbar_s)
+            rows_sens.append({
+                "offset_tag": tag,
+                "assumed_offset_GeV": off,
+                "source": src_lbl,
+                "m_t_MSR_1GeV": round(float(m_msr1), 4),
+                "m_bar_t_GeV": round(float(mbar_s), 4),
+            })
+        for r_s in rows_sens:
+            r_s["delta_mbar_vs_Pythia8p305_GeV"] = round(r_s["m_bar_t_GeV"] - round(mbar_ref_003, 4), 4)
+        conditional_sensitivity[key_lbl] = {
+            "m_t_MC_input_GeV": mt_in,
+            "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+            "offsets": rows_sens,
+        }
 
     # 11. Exact 50-digit toy PC-1993 Wb truncated-Gaussian benchmark (matching C++17)
     def toy_base_mp(m=mp.mpf("172.5"), w=mp.mpf("80.4"), win=mp.mpf(25), srel=mp.mpf("0.08")):
@@ -960,7 +1159,9 @@ def compute_all(repo_root: pathlib.Path) -> dict:
             "mt_pole_ee_at_172p5_GeV": round(mt_pole_ee_172p5, 4),
             "sign_check_Eq4p10_minus_Eq4p14_GeV": round((172.5 - mt_pole_pp_172p5) - 0.320, 4),
         },
+        "cms_2211_01456_Table1_check": cms_table1_check,
         "pc1993_mass_scheme_translations": translations,
+        "pp_conditional_offset_sensitivity": conditional_sensitivity,
         "toy_wb_exact_integrals": {
             "baseline_exact_GeV": round(toy_base, 12),
             "leading_jacobian_bias_GeV": round(-(0.08 * (172.5**2 - 80.4**2) / (2 * 172.5))**2 / (2 * 172.5), 12),
@@ -991,11 +1192,16 @@ def main() -> None:
         h = result["hlp_1706_08526_benchmark"]
         c = result["cpp17_crosscheck"]
         t = result["pc1993_mass_scheme_translations"][3]
+        tc = result["pc1993_mass_scheme_translations"][5]
+        tp = result["pc1993_mass_scheme_translations"][6]
         print(
             f"ARB_MASS_OK dps=80 arb=50 N12_nl5={result['renormalon_sum_rule_1704_01580']['5']['O4']['mid']:.4f} "
             f"m1S_R30={result['m1s_1704_01580_Table5']['nr_R30_O5_GeV']:.3f} "
             f"tab3_max={result['dhm_2309_00547_Table3']['max_abs_diff_MeV']:.2f}MeV "
-            f"run1_mbar={t['m_bar_t_GeV']:.3f}GeV "
+            f"run1_mbar_cond={t['m_bar_t_GeV']:.3f}GeV "
+            f"cms_fsr={tc['step_A_MSR_calibration']['fsr_theory_GeV']:.2f} "
+            f"cms_rec_proxy_q={tp['combined_MC_to_MSbar']['quadrature_rho0_GeV']:.4f} "
+            f"pp_0p5={t['combined_MC_to_MSbar']['question_below_0p5_GeV']} "
             f"bmns_rem={b['borel_result_N0p4616']['remainder_5plus_GeV']:.3f} "
             f"hlp_lam3={h['Lambda_QCD_5L_GeV']['nf3']:.4f} "
             f"cpp_as_diff={c['max_diff_alpha_s']:.2e} "

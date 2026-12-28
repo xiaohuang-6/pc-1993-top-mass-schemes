@@ -76,14 +76,46 @@ SymPy (`SYM-25`, `SYM-26`) verifies the exact HQET subtraction $m_{B^*}-m_B = 2\
 
 ---
 
-## 5. Master Translation Budget and Answer to the `<0.5 GeV` Question
+## 5. Separated Calibration vs. Conversion, Conditional $pp$ Scenarios, and `<0.5 GeV` Status
 
-Self-consistent 4-loop $R$-evolution from $m_t^{\rm MSRn}(1\,\mathrm{GeV})$ to $\overline{m}_t(\overline{m}_t)$ with 6→5 flavor matching (`0.0318 GeV`), $\Delta m(1\to\overline{m}_t) \approx 9.76\text{–}9.78\,\mathrm{GeV}$, $R$-scale variation $\lambda\in[0.5,2]$ (`0.0474 GeV`), and $\alpha_s(M_Z) = 0.1180 \pm 0.0010$ (`0.1012–0.1014 GeV`) yields the translations tabulated in `README.md` (`data/mass_scheme_results.json`).
+We strictly separate two conceptually distinct steps:
+- **Step A — Nonperturbative / MC calibration ($m_t^{\rm MC} \to m_t^{\rm MSR}(1\,\mathrm{GeV})$):** Determined in `2309.00547v2` (Eqs. `(8.1)–(8.6)`, App. D) *only* for $e^+e^- \to t\bar t$ (ISR off, $\Gamma_t=1.4\,\mathrm{GeV}$) boosted 2-jettiness/sJM/mJM with fixed generator, shower, and tune settings (`Pythia 8.305` Monash 2013 `Tune:ee=7`: $+0.03\pm0.21\,\mathrm{GeV}$; `Herwig 7.2.1` default: $+0.12\pm0.25\,\mathrm{GeV}$; `Sherpa 2.2.11` default: $+0.19\pm0.21\,\mathrm{GeV}$).
+- **Step B — Certified 4-loop perturbative conversion ($m_t^{\rm MSR}(1\,\mathrm{GeV}) \to \overline{m}_t(\overline{m}_t)$):** Self-consistent 4-loop $R$-evolution with 6→5 flavor matching (`0.0318 GeV`), $\Delta m(1\to\overline{m}_t) \approx 9.76\text{–}9.78\,\mathrm{GeV}$, $R$-scale variation $\lambda\in[0.5,2.0]$ (`0.0474 GeV`), $\alpha_s(M_Z) = 0.1180 \pm 0.0010$ (`0.1012–0.1014 GeV`), and 4-loop $a_4(5,0)$ coefficient uncertainty (`0.0012 GeV`), giving **`0.1118–0.1120 GeV` ($\rho=0$ quadrature)** / **`0.1499–0.1501 GeV` ($\rho=1$ linear)**.
 
-**Conclusion:**
-- In clean $e^+e^-$ 2-jettiness calibration (`2309.00547v2` Eqs. `(8.1)–(8.6)`), the interpretation uncertainty to $\overline{m}_t(\overline{m}_t)$ is **`0.238–0.274 GeV` (quadrature)** / **`0.359–0.399 GeV` (linear)** — **below `0.5 GeV`**.
-- For current ungroomed LHC direct $Wb/\ell+j$ reconstruction (`2402.08713v2` `172.52 ± 0.33 GeV`, PDG 2024 `172.56 ± 0.31 GeV`), adding $e^+e^-$ calibration (`0.21`), color reconnection (`0.17`), dipole recoil (`0.25`), UE/MPI (`0.30`), $pp$ non-$e^+e^-$ residual (`0.15`), 4-loop $R$-scale (`0.047`), and $\alpha_s$ (`0.101`) gives **`0.510 GeV` (quadrature)** / **`1.229 GeV` (linear envelope)** — **not yet below `0.5 GeV`**.
-- For boosted jet mass (`2211.01456v2`, `173.06 ± 0.84 GeV`) and the light soft-drop target scenario (`1708.02586v2`, MPI peak shift reduced `4.5 → 1.1 GeV`, residual UE `~0.3 GeV`), the quadrature interpretation budgets are **`0.353 GeV`** (`0.869` linear) and **`0.406 GeV`** (`0.849` linear), showing a credible pathway below `0.5 GeV` **only** once $pp$-native groomed calibrations and CR/recoil controls are completed.
+### 5.1 Experimental inputs and why LHC $pp$ translations are strictly conditional
+
+None of the quoted LHC $pp$ measurements matches the `Pythia 8.305` Monash 2013 $e^+e^-$ 2-jettiness setup of `2309.00547v2`:
+- **ATLAS+CMS Run 1 combination (`arXiv:2402.08713v2`, `172.52 ± 0.14(stat) ± 0.30(syst) = 172.52 ± 0.33 GeV`):** Combination of **15 measurements** (6 ATLAS + 9 CMS: dilepton, lepton+jets, all-jets at 7 and 8 TeV, plus CMS 8 TeV single-top $t$-channel, $J/\psi$, and secondary vertex; Tables A.2–A.3). ATLAS simulates $t\bar t$ with `POWHEG+PYTHIA6` (alt. `POWHEG+HERWIG6`) and CMS with `MADGRAPH5+PYTHIA6`. The experimental systematic breakdown in Table 2 (e.g., CR `0.04`, UE `0.04`, hadronization `0.02`, QCD rad `0.06`, ME `0.08`, $b$-JES `0.18 GeV`) quantifies sensitivity of the extracted $m_t^{\rm MC}$, not the shift in the MC$\to$MSR calibration map.
+- **CMS Run 2 boosted top jet mass (`arXiv:2211.01456v2`, `173.06 ± 0.84 GeV`, $138\,\mathrm{fb}^{-1}$):** Lepton+jets unfolded particle-level large-$R$ XCone jet mass ($p_T > 400\,\mathrm{GeV}$), simulated with `POWHEGv2+PYTHIA 8.212` (`CUETP8M2T4`, $\alpha_s^{\rm FSR}(m_Z^2)=0.1365$, 2016) and `8.230` (`CP5`, $\alpha_s^{\rm FSR}(m_Z^2)=0.118$, 2017–2018). Table 1 reports Experimental total `0.61 GeV` (quad `0.607`), Model total `0.47 GeV` (quad `0.470`), Theory total `0.23 GeV` (uncorr. quad `0.224`), Stat `0.24 GeV`, Total `0.84 GeV` (quad `0.839`). **In Table 1, `0.11 GeV` is particle-level FSR** (`0.02 GeV` at model level), **not dipole recoil**; no recoil variation is quoted in `2211.01456v2` Table 1.
+- **Light soft-drop target (`arXiv:1708.02586v2` Sec. IV):** Prospective $p_T \ge 750\,\mathrm{GeV}$ groomed observable reducing MPI peak shift `4.5 → 1.1 GeV` and residual UE mass uncertainty `~1.4 → ~0.3 GeV` in Pythia 8 studies.
+
+All LHC $pp$ short-distance scheme numbers in `README.md` Table B and `data/mass_scheme_results.json` are therefore **conditional on the assumed illustrative $e^+e^-$ `Pythia 8.305` offset $\Delta m_{\rm calib} = +0.03\,\mathrm{GeV}$** because no calibration has been validated for a specified $pp$ lepton+jets $Wb$ distribution, generator, parton shower, and tune.
+
+### 5.2 Conditional offset sensitivity across published $e^+e^-$ offsets
+
+Evaluating exact 4-loop $R$-evolution + 6→5 matching at $\alpha_s(M_Z)=0.1180$ shows the direct sensitivity to the unvalidated offset (`data/mass_scheme_results.json` `pp_conditional_offset_sensitivity`):
+
+| Assumed offset $\Delta m_{\rm calib}$ | Source | Run 1 (15 meas., `172.52`) $m_t^{\rm MSR}(1)$ / $\overline{m}_t(\overline{m}_t)$ [GeV] | $\Delta\overline{m}_t$ vs `+0.03` [GeV] | CMS Run 2 (`173.06`) $\overline{m}_t(\overline{m}_t)$ [GeV] |
+| --- | --- | ---: | ---: | ---: |
+| `0.00 GeV` | Zero-offset reference | `172.52` / `162.7280` | `+0.0286` | `163.2423` |
+| `+0.03 GeV` | `Pythia 8.305` (`2309.00547v2` Eq. `(8.1)`) | `172.49` / `162.6994` | `0.0000` | `163.2138` |
+| `+0.12 GeV` | `Herwig 7.2.1` (`2309.00547v2` Eq. `(8.3)`) | `172.40` / `162.6137` | `-0.0857` | `163.1280` |
+| `+0.18 GeV` | `Pythia 8.205` (`1608.01318v1`, prior) | `172.34` / `162.5565` | `-0.1429` | `163.0709` |
+| `+0.19 GeV` | `Sherpa 2.2.11` (`2309.00547v2` Eq. `(8.5)`) | `172.33` / `162.5470` | `-0.1524` | `163.0614` |
+
+The `0.152 GeV` shift between the `Pythia 8.305` and `Sherpa 2.2.11` offsets alone **exceeds** the entire Step B perturbative uncertainty (`0.112 GeV`).
+
+### 5.3 Illustrative $pp$ scenarios, correlation sensitivity, and open status
+
+Using $\sigma(\rho) = \sqrt{(1-\rho)\sum_i s_i^2 + \rho(\sum_i s_i)^2}$ across uniform off-diagonal correlation $\rho\in\{0, 0.5, 1\}$ (with Step A illustrative placeholders separated explicitly from Step B):
+- **Pure $e^+e^-$ 2-jettiness calibrations (`2309.00547v2`):** Step A `0.21–0.25 GeV`, Step B `0.112 (0.150) GeV`, combined **`0.238–0.274 GeV` ($\rho=0$) / `0.305–0.343 GeV` ($\rho=0.5$) / `0.360–0.400 GeV` ($\rho=1$)** — **below `0.5 GeV` for $e^+e^-$ 2-jettiness with those specified MC stacks only**.
+- **Run 1 15-measurement scenario (and PDG 2024 scenario):** Step A placeholders (`ee=0.21`, `pp_res=0.15`, `CR=0.17`, external ATLAS `2209.00583` dipole-recoil proxy `0.25`, `UE/MPI=0.30`) yield `0.498 / 0.841 / 1.080 GeV`; combined with Step B: **`0.510 / 0.942 / 1.230 GeV`**.
+- **CMS Run 2 boosted jet mass scenarios (`2211.01456v2`, separating FSR from recoil):**
+  - *Scenario 3a (Table 1 FSR `0.11 GeV`, no recoil proxy):* Step A (`ee=0.21`, `pp_res=0.10`, `CR=0.17`, `FSR=0.11`, `recoil=0.0`, `UE/MPI=0.13`) = `0.335 / 0.561 / 0.720 GeV`; combined = **`0.353 / 0.664 / 0.870 GeV`**.
+  - *Scenario 3b (Table 1 FSR `0.11 GeV` + separate `0.25 GeV` external ATLAS `2209.00583` recoil proxy):* Step A = `0.418 / 0.747 / 0.970 GeV`; combined = **`0.4325 / 0.849 / 1.120 GeV`**.
+- **Light soft-drop target scenario (`1708.02586v2`):** Step A (`ee=0.21`, `pp_res=0.0`, `CR=0.09`, `recoil=0.10`, `UE/MPI=0.30`) = `0.390 / 0.567 / 0.700 GeV`; combined = **`0.406 / 0.666 / 0.850 GeV`**.
+
+**Conclusion (`<0.5 GeV` status):** *Yes for calibrated $e^+e^-$ 2-jettiness only. For all LHC $pp$ measurements, the `<0.5 GeV` question remains **OPEN***: the `pp_non_ee_residual` entries, the external `0.25 GeV` recoil proxy, and the assumed correlations are **illustrative placeholders**, not derived from selection-specific calibration variations. Closing the $pp$ question requires dedicated selection-specific variations of **parton-shower cutoff $Q_0$**, **hadronization model and tune parameters**, **observable-specific shower recoil scheme**, **color reconnection**, **UE/MPI**, **finite-width `bb4l` off-shell interference**, **generator/tune matching**, and their **inter-source correlation matrix**.
 
 ---
 

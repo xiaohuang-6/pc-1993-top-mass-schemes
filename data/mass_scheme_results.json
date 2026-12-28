@@ -38,6 +38,19 @@
       "s3": 0.023087024024124502
     }
   },
+  "cms_2211_01456_Table1_check": {
+    "exp_pub_GeV": 0.61,
+    "exp_quad_GeV": 0.607,
+    "fsr_model_GeV": 0.02,
+    "fsr_theory_GeV": 0.11,
+    "model_pub_GeV": 0.47,
+    "model_quad_GeV": 0.4695,
+    "recoil_variation_in_Table1": false,
+    "theory_pub_GeV": 0.23,
+    "theory_quad_uncorr_GeV": 0.2243,
+    "total_pub_GeV": 0.84,
+    "total_quad_from_subtotals_GeV": 0.8387
+  },
   "cpp17_crosscheck": {
     "abs_diffs": {
       "alpha_s_3_1p3": 1.832e-15,
@@ -283,21 +296,20 @@
   },
   "pc1993_mass_scheme_translations": [
     {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.3052,
+        "linear_rho1_GeV": 0.36,
+        "quadrature_rho0_GeV": 0.238,
+        "question_below_0p5_GeV": "YES_ee_2jettiness_only"
+      },
+      "conditional_on_assumed_ee_offset": false,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1014,
       "delta_1_to_mbar_GeV": 9.7816,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1014,
-        "below_0p5_GeV_quadrature": true,
-        "color_reconnection_GeV": 0.0,
-        "dipole_recoil_GeV": 0.0,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 0.3589,
-        "pp_non_ee_residual_GeV": 0.0,
-        "quadrature_total_GeV": 0.238,
-        "ue_mpi_GeV": 0.0
-      },
+      "is_pp_scenario": false,
       "label": "Pythia 8.305 (e+e- 2-jettiness, 2309.00547v2)",
       "m_bar_t_GeV": 163.1566,
       "m_t_1S_R30_GeV": 171.6672,
@@ -315,25 +327,48 @@
       "m_t_PS_20GeV_std": 171.2531,
       "m_t_pole_4L_GeV": 172.9572,
       "m_t_pole_incl_5plus_GeV": 173.2612,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "Pythia 8.305, Monash 2013 (Tune:ee=7), e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.0,
+        "corr_rho0p5_GeV": 0.21,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 0.21,
+        "pp_non_ee_residual_placeholder_GeV": 0.0,
+        "quadrature_rho0_GeV": 0.21,
+        "recoil_note": "Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Pythia 8.305 shower).",
+        "recoil_variation_GeV": 0.0,
+        "recoil_variation_included": false,
+        "status": "calibrated_ee_2jettiness_only",
+        "ue_mpi_GeV": 0.0,
+        "unmodeled_variations": []
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1014,
+        "linear_rho1_GeV": 0.15,
+        "quadrature_rho0_GeV": 0.112,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.12,
+      "assumed_ee_offset_source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.3428,
+        "linear_rho1_GeV": 0.4,
+        "quadrature_rho0_GeV": 0.2739,
+        "question_below_0p5_GeV": "YES_ee_2jettiness_only"
+      },
+      "conditional_on_assumed_ee_offset": false,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1014,
       "delta_1_to_mbar_GeV": 9.7773,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1014,
-        "below_0p5_GeV_quadrature": true,
-        "color_reconnection_GeV": 0.0,
-        "dipole_recoil_GeV": 0.0,
-        "ee_calibration_GeV": 0.25,
-        "linear_envelope_GeV": 0.3988,
-        "pp_non_ee_residual_GeV": 0.0,
-        "quadrature_total_GeV": 0.2739,
-        "ue_mpi_GeV": 0.0
-      },
-      "label": "Herwig 7.2 (e+e- 2-jettiness, 2309.00547v2)",
+      "is_pp_scenario": false,
+      "label": "Herwig 7.2.1 (e+e- 2-jettiness, 2309.00547v2)",
       "m_bar_t_GeV": 163.0709,
       "m_t_1S_R30_GeV": 171.5776,
       "m_t_MC_GeV": 173.0,
@@ -350,24 +385,47 @@
       "m_t_PS_20GeV_std": 171.1631,
       "m_t_pole_4L_GeV": 172.8673,
       "m_t_pole_incl_5plus_GeV": 173.1713,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "Herwig 7.2.1, default tune, e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.0,
+        "corr_rho0p5_GeV": 0.25,
+        "ee_calibration_GeV": 0.25,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 0.25,
+        "pp_non_ee_residual_placeholder_GeV": 0.0,
+        "quadrature_rho0_GeV": 0.25,
+        "recoil_note": "Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Herwig 7.2.1 shower).",
+        "recoil_variation_GeV": 0.0,
+        "recoil_variation_included": false,
+        "status": "calibrated_ee_2jettiness_only",
+        "ue_mpi_GeV": 0.0,
+        "unmodeled_variations": []
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1014,
+        "linear_rho1_GeV": 0.15,
+        "quadrature_rho0_GeV": 0.1119,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.19,
+      "assumed_ee_offset_source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.3051,
+        "linear_rho1_GeV": 0.36,
+        "quadrature_rho0_GeV": 0.238,
+        "question_below_0p5_GeV": "YES_ee_2jettiness_only"
+      },
+      "conditional_on_assumed_ee_offset": false,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1014,
       "delta_1_to_mbar_GeV": 9.774,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1014,
-        "below_0p5_GeV_quadrature": true,
-        "color_reconnection_GeV": 0.0,
-        "dipole_recoil_GeV": 0.0,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 0.3588,
-        "pp_non_ee_residual_GeV": 0.0,
-        "quadrature_total_GeV": 0.238,
-        "ue_mpi_GeV": 0.0
-      },
+      "is_pp_scenario": false,
       "label": "Sherpa 2.2.11 (e+e- 2-jettiness, 2309.00547v2)",
       "m_bar_t_GeV": 163.0042,
       "m_t_1S_R30_GeV": 171.508,
@@ -385,25 +443,48 @@
       "m_t_PS_20GeV_std": 171.0931,
       "m_t_pole_4L_GeV": 172.7973,
       "m_t_pole_incl_5plus_GeV": 173.1013,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "Sherpa 2.2.11, default tune, e+e- -> ttbar (ISR off, Gamma_t=1.4 GeV), 2-jettiness/sJM/mJM",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.0,
+        "corr_rho0p5_GeV": 0.21,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 0.21,
+        "pp_non_ee_residual_placeholder_GeV": 0.0,
+        "quadrature_rho0_GeV": 0.21,
+        "recoil_note": "Not applicable to e+e- 2-jettiness MC-specific calibration (fixed Sherpa 2.2.11 shower).",
+        "recoil_variation_GeV": 0.0,
+        "recoil_variation_included": false,
+        "status": "calibrated_ee_2jettiness_only",
+        "ue_mpi_GeV": 0.0,
+        "unmodeled_variations": []
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1014,
+        "linear_rho1_GeV": 0.15,
+        "quadrature_rho0_GeV": 0.1119,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for Run 1 stack)",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.9416,
+        "linear_rho1_GeV": 1.2299,
+        "quadrature_rho0_GeV": 0.5104,
+        "question_below_0p5_GeV": "OPEN"
+      },
+      "conditional_on_assumed_ee_offset": true,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1012,
       "delta_1_to_mbar_GeV": 9.7589,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1012,
-        "below_0p5_GeV_quadrature": false,
-        "color_reconnection_GeV": 0.17,
-        "dipole_recoil_GeV": 0.25,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 1.2287,
-        "pp_non_ee_residual_GeV": 0.15,
-        "quadrature_total_GeV": 0.5104,
-        "ue_mpi_GeV": 0.3
-      },
-      "label": "ATLAS+CMS Run 1 direct Wb/l+j (2402.08713v2, Pythia calib)",
+      "is_pp_scenario": true,
+      "label": "ATLAS+CMS Run 1 combination of 15 measurements (2402.08713v2) \u2014 conditional pp scenario",
       "m_bar_t_GeV": 162.6994,
       "m_t_1S_R30_GeV": 171.1897,
       "m_t_MC_GeV": 172.52,
@@ -420,25 +501,55 @@
       "m_t_PS_20GeV_std": 170.7731,
       "m_t_pole_4L_GeV": 172.4775,
       "m_t_pole_incl_5plus_GeV": 172.7815,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "15 Run 1 measurements (6 ATLAS + 9 CMS: dilepton, l+jets, all-jets, single-top t-ch, J/psi, sec. vertex); POWHEG+PYTHIA6 (ATLAS), MADGRAPH5+PYTHIA6 (CMS)",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.17,
+        "corr_rho0p5_GeV": 0.841,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 1.08,
+        "pp_non_ee_residual_placeholder_GeV": 0.15,
+        "quadrature_rho0_GeV": 0.498,
+        "recoil_note": "External ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A): 0.25 GeV (illustrative).",
+        "recoil_variation_GeV": 0.25,
+        "recoil_variation_included": true,
+        "status": "illustrative_pp_scenario_unvalidated",
+        "ue_mpi_GeV": 0.3,
+        "unmodeled_variations": [
+          "selection_specific_shower_cutoff_Q0",
+          "hadronization_model_and_tune_variation",
+          "selection_specific_recoil_scheme_variation",
+          "finite_width_bb4l_offshell_interference",
+          "generator_shower_tune_mismatch_vs_ee_2309_00547",
+          "inter_source_correlation_matrix"
+        ]
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1012,
+        "linear_rho1_GeV": 0.1499,
+        "quadrature_rho0_GeV": 0.1118,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for direct world avg)",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.9416,
+        "linear_rho1_GeV": 1.2299,
+        "quadrature_rho0_GeV": 0.5104,
+        "question_below_0p5_GeV": "OPEN"
+      },
+      "conditional_on_assumed_ee_offset": true,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1013,
       "delta_1_to_mbar_GeV": 9.7608,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1013,
-        "below_0p5_GeV_quadrature": false,
-        "color_reconnection_GeV": 0.17,
-        "dipole_recoil_GeV": 0.25,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 1.2287,
-        "pp_non_ee_residual_GeV": 0.15,
-        "quadrature_total_GeV": 0.5104,
-        "ue_mpi_GeV": 0.3
-      },
-      "label": "PDG 2024 direct world avg (Pythia calib)",
+      "is_pp_scenario": true,
+      "label": "PDG 2024 direct world avg \u2014 conditional pp scenario",
       "m_bar_t_GeV": 162.7375,
       "m_t_1S_R30_GeV": 171.2294,
       "m_t_MC_GeV": 172.56,
@@ -455,25 +566,55 @@
       "m_t_PS_20GeV_std": 170.8131,
       "m_t_pole_4L_GeV": 172.5175,
       "m_t_pole_incl_5plus_GeV": 172.8215,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "Heterogeneous direct LHC+Tevatron combination (multiple generators/showers/tunes)",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.17,
+        "corr_rho0p5_GeV": 0.841,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 1.08,
+        "pp_non_ee_residual_placeholder_GeV": 0.15,
+        "quadrature_rho0_GeV": 0.498,
+        "recoil_note": "External ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A): 0.25 GeV (illustrative).",
+        "recoil_variation_GeV": 0.25,
+        "recoil_variation_included": true,
+        "status": "illustrative_pp_scenario_unvalidated",
+        "ue_mpi_GeV": 0.3,
+        "unmodeled_variations": [
+          "selection_specific_shower_cutoff_Q0",
+          "hadronization_model_and_tune_variation",
+          "selection_specific_recoil_scheme_variation",
+          "finite_width_bb4l_offshell_interference",
+          "generator_shower_tune_mismatch_vs_ee_2309_00547",
+          "inter_source_correlation_matrix"
+        ]
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1013,
+        "linear_rho1_GeV": 0.1499,
+        "quadrature_rho0_GeV": 0.1118,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for CMS boosted stack)",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.6639,
+        "linear_rho1_GeV": 0.8701,
+        "quadrature_rho0_GeV": 0.3529,
+        "question_below_0p5_GeV": "OPEN"
+      },
+      "conditional_on_assumed_ee_offset": true,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1014,
       "delta_1_to_mbar_GeV": 9.7844,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1014,
-        "below_0p5_GeV_quadrature": true,
-        "color_reconnection_GeV": 0.17,
-        "dipole_recoil_GeV": 0.11,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 0.8689,
-        "pp_non_ee_residual_GeV": 0.1,
-        "quadrature_total_GeV": 0.3529,
-        "ue_mpi_GeV": 0.13
-      },
-      "label": "CMS Run 2 boosted jet mass (2211.01456v2, Pythia calib)",
+      "is_pp_scenario": true,
+      "label": "CMS Run 2 boosted jet mass (2211.01456v2) \u2014 conditional scenario (Table 1 FSR, no recoil proxy)",
       "m_bar_t_GeV": 163.2138,
       "m_t_1S_R30_GeV": 171.7269,
       "m_t_MC_GeV": 173.06,
@@ -490,25 +631,120 @@
       "m_t_PS_20GeV_std": 171.3131,
       "m_t_pole_4L_GeV": 173.0172,
       "m_t_pole_incl_5plus_GeV": 173.3212,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "l+jets large-R XCone jet mass (pT>400 GeV, 138 fb^-1); POWHEGv2+PYTHIA 8.212 CUETP8M2T4 (2016) / 8.230 CP5 (2017-2018)",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.17,
+        "corr_rho0p5_GeV": 0.5614,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.11,
+        "linear_rho1_GeV": 0.72,
+        "pp_non_ee_residual_placeholder_GeV": 0.1,
+        "quadrature_rho0_GeV": 0.3347,
+        "recoil_note": "0.11 GeV is CMS Table 1 particle-level FSR (NOT recoil). No recoil variation is reported in 2211.01456v2 Table 1; omitted here.",
+        "recoil_variation_GeV": 0.0,
+        "recoil_variation_included": false,
+        "status": "illustrative_pp_scenario_unvalidated",
+        "ue_mpi_GeV": 0.13,
+        "unmodeled_variations": [
+          "selection_specific_shower_cutoff_Q0",
+          "hadronization_model_and_tune_variation",
+          "selection_specific_recoil_scheme_variation",
+          "finite_width_bb4l_offshell_interference",
+          "generator_shower_tune_mismatch_vs_ee_2309_00547",
+          "inter_source_correlation_matrix"
+        ]
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1014,
+        "linear_rho1_GeV": 0.1501,
+        "quadrature_rho0_GeV": 0.112,
+        "status": "certified_4L_perturbative"
+      }
     },
     {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for CMS boosted stack)",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.849,
+        "linear_rho1_GeV": 1.1201,
+        "quadrature_rho0_GeV": 0.4325,
+        "question_below_0p5_GeV": "OPEN"
+      },
+      "conditional_on_assumed_ee_offset": true,
       "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
+      "d_mbar_alpha_s_GeV": 0.1014,
+      "delta_1_to_mbar_GeV": 9.7844,
+      "is_pp_scenario": true,
+      "label": "CMS Run 2 boosted jet mass (2211.01456v2) \u2014 conditional scenario (Table 1 FSR + separate 0.25 GeV recoil proxy)",
+      "m_bar_t_GeV": 163.2138,
+      "m_t_1S_R30_GeV": 171.7269,
+      "m_t_MC_GeV": 173.06,
+      "m_t_MC_exp_err_GeV": 0.84,
+      "m_t_MSR_1GeV": 173.03,
+      "m_t_MSR_scales_GeV": {
+        "MSR_1.3": 172.9721,
+        "MSR_2.0": 172.8598,
+        "MSR_20.0": 171.2624,
+        "MSR_5.0": 172.502,
+        "MSR_80.0": 167.5839
+      },
+      "m_t_PS_20GeV_mu_over_5": 171.3293,
+      "m_t_PS_20GeV_std": 171.3131,
+      "m_t_pole_4L_GeV": 173.0172,
+      "m_t_pole_incl_5plus_GeV": 173.3212,
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "l+jets large-R XCone jet mass (pT>400 GeV, 138 fb^-1); POWHEGv2+PYTHIA 8.212 CUETP8M2T4 (2016) / 8.230 CP5 (2017-2018)",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.17,
+        "corr_rho0p5_GeV": 0.7468,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.11,
+        "linear_rho1_GeV": 0.97,
+        "pp_non_ee_residual_placeholder_GeV": 0.1,
+        "quadrature_rho0_GeV": 0.4177,
+        "recoil_note": "0.11 GeV is CMS Table 1 particle-level FSR. Separate 0.25 GeV entry is an external ATLAS resolved dipole-recoil proxy (2209.00583 via 2607.24935v2 App. A), NOT measured for boosted XCone jet mass.",
+        "recoil_variation_GeV": 0.25,
+        "recoil_variation_included": true,
+        "status": "illustrative_pp_scenario_unvalidated",
+        "ue_mpi_GeV": 0.13,
+        "unmodeled_variations": [
+          "selection_specific_shower_cutoff_Q0",
+          "hadronization_model_and_tune_variation",
+          "selection_specific_recoil_scheme_variation",
+          "finite_width_bb4l_offshell_interference",
+          "generator_shower_tune_mismatch_vs_ee_2309_00547",
+          "inter_source_correlation_matrix"
+        ]
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1014,
+        "linear_rho1_GeV": 0.1501,
+        "quadrature_rho0_GeV": 0.112,
+        "status": "certified_4L_perturbative"
+      }
+    },
+    {
+      "assumed_ee_offset_GeV": 0.03,
+      "assumed_ee_offset_source": "Illustrative assumption: Pythia 8.305 e+e- Eq. (8.1) +0.03 GeV (unvalidated for pp groomed observable)",
+      "combined_MC_to_MSbar": {
+        "corr_rho0p5_GeV": 0.6659,
+        "linear_rho1_GeV": 0.8499,
+        "quadrature_rho0_GeV": 0.4058,
+        "question_below_0p5_GeV": "OPEN"
+      },
+      "conditional_on_assumed_ee_offset": true,
+      "d_mbar_Rscale_4L_GeV": 0.0474,
+      "d_mbar_a4_4L_coeff_GeV": 0.0012,
       "d_mbar_alpha_s_GeV": 0.1012,
       "delta_1_to_mbar_GeV": 9.7589,
-      "interp_budget_MSR_to_MSbar": {
-        "R_scale_4L_GeV": 0.0474,
-        "alpha_s_0p0010_GeV": 0.1012,
-        "below_0p5_GeV_quadrature": true,
-        "color_reconnection_GeV": 0.09,
-        "dipole_recoil_GeV": 0.1,
-        "ee_calibration_GeV": 0.21,
-        "linear_envelope_GeV": 0.8487,
-        "pp_non_ee_residual_GeV": 0.0,
-        "quadrature_total_GeV": 0.4058,
-        "ue_mpi_GeV": 0.3
-      },
-      "label": "ATLAS+CMS Run 1 (light-soft-drop target scenario, 1708.02586v2)",
+      "is_pp_scenario": true,
+      "label": "ATLAS+CMS Run 1 (15 measurements, light-soft-drop target scenario, 1708.02586v2)",
       "m_bar_t_GeV": 162.6994,
       "m_t_1S_R30_GeV": 171.1897,
       "m_t_MC_GeV": 172.52,
@@ -525,9 +761,134 @@
       "m_t_PS_20GeV_std": 170.7731,
       "m_t_pole_4L_GeV": 172.4775,
       "m_t_pole_incl_5plus_GeV": 172.7815,
-      "match_6to5_GeV": 0.0318
+      "match_6to5_GeV": 0.0318,
+      "mc_stack_and_observable": "Prospective light soft-drop boosted jet mass at pT>=750 GeV (1708.02586v2 Sec. IV); illustrative target only",
+      "step_A_MSR_calibration": {
+        "color_reconnection_GeV": 0.09,
+        "corr_rho0p5_GeV": 0.5667,
+        "ee_calibration_GeV": 0.21,
+        "fsr_theory_GeV": 0.0,
+        "linear_rho1_GeV": 0.7,
+        "pp_non_ee_residual_placeholder_GeV": 0.0,
+        "quadrature_rho0_GeV": 0.3901,
+        "recoil_note": "Illustrative 0.10 GeV recoil control target (not yet demonstrated by a pp-native calibration).",
+        "recoil_variation_GeV": 0.1,
+        "recoil_variation_included": true,
+        "status": "illustrative_pp_scenario_unvalidated",
+        "ue_mpi_GeV": 0.3,
+        "unmodeled_variations": [
+          "selection_specific_shower_cutoff_Q0",
+          "hadronization_model_and_tune_variation",
+          "selection_specific_recoil_scheme_variation",
+          "finite_width_bb4l_offshell_interference",
+          "generator_shower_tune_mismatch_vs_ee_2309_00547",
+          "inter_source_correlation_matrix"
+        ]
+      },
+      "step_B_perturbative_MSR_to_MSbar": {
+        "R_scale_4L_GeV": 0.0474,
+        "a4_4L_coeff_err_GeV": 0.0012,
+        "alpha_s_0p0010_GeV": 0.1012,
+        "linear_rho1_GeV": 0.1499,
+        "quadrature_rho0_GeV": 0.1118,
+        "status": "certified_4L_perturbative"
+      }
     }
   ],
+  "pp_conditional_offset_sensitivity": {
+    "ATLAS_CMS_Run1_15meas_172p52": {
+      "m_t_MC_input_GeV": 172.52,
+      "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+      "offsets": [
+        {
+          "assumed_offset_GeV": 0.0,
+          "delta_mbar_vs_Pythia8p305_GeV": 0.0286,
+          "m_bar_t_GeV": 162.728,
+          "m_t_MSR_1GeV": 172.52,
+          "offset_tag": "zero_offset_ref",
+          "source": "Zero offset reference: m_t^MSR(1) = m_t^MC"
+        },
+        {
+          "assumed_offset_GeV": 0.03,
+          "delta_mbar_vs_Pythia8p305_GeV": 0.0,
+          "m_bar_t_GeV": 162.6994,
+          "m_t_MSR_1GeV": 172.49,
+          "offset_tag": "Pythia_8p305_2309_Eq8p1",
+          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.12,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.0857,
+          "m_bar_t_GeV": 162.6137,
+          "m_t_MSR_1GeV": 172.4,
+          "offset_tag": "Herwig_7p2p1_2309_Eq8p3",
+          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.18,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.1429,
+          "m_bar_t_GeV": 162.5565,
+          "m_t_MSR_1GeV": 172.34,
+          "offset_tag": "Pythia_8p205_1608_prior",
+          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.19,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.1524,
+          "m_bar_t_GeV": 162.547,
+          "m_t_MSR_1GeV": 172.33,
+          "offset_tag": "Sherpa_2p2p11_2309_Eq8p5",
+          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"
+        }
+      ]
+    },
+    "CMS_Run2_boosted_173p06": {
+      "m_t_MC_input_GeV": 173.06,
+      "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+      "offsets": [
+        {
+          "assumed_offset_GeV": 0.0,
+          "delta_mbar_vs_Pythia8p305_GeV": 0.0285,
+          "m_bar_t_GeV": 163.2423,
+          "m_t_MSR_1GeV": 173.06,
+          "offset_tag": "zero_offset_ref",
+          "source": "Zero offset reference: m_t^MSR(1) = m_t^MC"
+        },
+        {
+          "assumed_offset_GeV": 0.03,
+          "delta_mbar_vs_Pythia8p305_GeV": 0.0,
+          "m_bar_t_GeV": 163.2138,
+          "m_t_MSR_1GeV": 173.03,
+          "offset_tag": "Pythia_8p305_2309_Eq8p1",
+          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.12,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.0858,
+          "m_bar_t_GeV": 163.128,
+          "m_t_MSR_1GeV": 172.94,
+          "offset_tag": "Herwig_7p2p1_2309_Eq8p3",
+          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.18,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.1429,
+          "m_bar_t_GeV": 163.0709,
+          "m_t_MSR_1GeV": 172.88,
+          "offset_tag": "Pythia_8p205_1608_prior",
+          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"
+        },
+        {
+          "assumed_offset_GeV": 0.19,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.1524,
+          "m_bar_t_GeV": 163.0614,
+          "m_t_MSR_1GeV": 172.87,
+          "offset_tag": "Sherpa_2p2p11_2309_Eq8p5",
+          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"
+        }
+      ]
+    }
+  },
   "ps_minus_msrn_1704_01580_Table4": {
     "10": {
       "O3_GeV": 0.04742115659934498,
