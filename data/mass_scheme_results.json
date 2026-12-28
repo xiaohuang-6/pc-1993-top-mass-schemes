@@ -1,5 +1,75 @@
 {
   "arb_dps": 50,
+  "atlas_pp_softdrop_2021_034_calibration": {
+    "applicability": {
+      "ATLAS_CMS_Run1_15meas_and_lepton_jets_Wb": "NOT_APPLICABLE_OPEN",
+      "CMS_Run2_two_step_XCone_R1p2_Nsub3_Rsub0p4_pTgt400": "NOT_DIRECTLY_APPLICABLE_OPEN",
+      "light_soft_drop_R1p0_750_2000_POWHEG_PYTHIA8_A14": "DIRECT_NLL_MATCH_below_0p5_rho0_but_exceeds_0p5_dn_at_rho1"
+    },
+    "caveats_for_closing_0p5_GeV": [
+      "NLL-only theory scale envelope (+230/-310 MeV); N^2LL matching not yet applied",
+      "MPI=off used for nominal fit (Fig. 9); UE/CR captured via +/-155 MeV systematic",
+      "Alternative POWHEG+HERWIG7 and MC/recoil variations in Fig. 8 (MPI off) not folded into Table 1",
+      "No explicit parton-shower cutoff Q_0 variation in Table 1"
+    ],
+    "comparison_with_ee_transfer": {
+      "CMS_Run2_cond_mbar_at_ATLAS_offset_GeV": 163.1661,
+      "CMS_Run2_transfer_scenario_dn_rho0_GeV": 0.4502,
+      "CMS_Run2_transfer_scenario_dn_rho1_GeV": 0.7698,
+      "CMS_Run2_transfer_scenario_up_rho0_GeV": 0.3964,
+      "CMS_Run2_transfer_scenario_up_rho1_GeV": 0.7098,
+      "delta_mbar_CMS_Run2_vs_ee0p03_GeV": -0.0477,
+      "delta_mbar_Run1_vs_ee0p03_GeV": -0.0476,
+      "offset_diff_ATLAS_minus_Pythia8p305_GeV": 0.05
+    },
+    "fit_params_Fig5": {
+      "Omega_1q_GeV": 1.49,
+      "m_t_MSR_1GeV": 172.42,
+      "x2": 0.52
+    },
+    "m_bar_t_nominal_GeV": 162.6327,
+    "m_t_1S_R30_GeV_nominal": 171.12,
+    "m_t_MC_nominal_GeV": 172.5,
+    "m_t_MSR_1GeV_nominal": 172.42,
+    "m_t_PS_20GeV_std_nominal": 170.7031,
+    "m_t_pole_4L_GeV_nominal": 172.4076,
+    "m_t_pole_incl_5plus_GeV_nominal": 172.7116,
+    "mc_stack": "POWHEG+PYTHIA 8 (A14 tune), pp -> ttbar at 13 TeV, nominal m_t^MC = 172.5 GeV",
+    "observable": "XCone R=1.0 large-R jet mass with light soft-drop (z_cut=0.01, beta=2), 750 < p_T < 2000 GeV, fit range 172.5 < m < 180 GeV vs NLL (1708.02586v2; PRD 100, 074021)",
+    "offset_GeV": 0.08,
+    "source": "ATL-PHYS-PUB-2021-034 (27 July 2021, CDS 2777332; cited in arXiv:2309.00547v2 Ref. [36])",
+    "step_A_plus_step_B_GeV": {
+      "abstract_rho0_dn_GeV": 0.4153,
+      "abstract_rho0_up_GeV": 0.3674,
+      "step_B_linear_rho1_GeV": 0.1498,
+      "step_B_quad_rho0_GeV": 0.1118,
+      "table1_quad_exact_rho0_dn_GeV": 0.4228,
+      "table1_quad_exact_rho0_up_GeV": 0.3681,
+      "table1_rho0_dn_GeV": 0.425,
+      "table1_rho0_up_GeV": 0.3674,
+      "table1_rho1_dn_GeV": 0.5598,
+      "table1_rho1_up_GeV": 0.4998
+    },
+    "table1_breakdown_MeV": {
+      "abstract_total_dn_MeV": 400.0,
+      "abstract_total_up_MeV": 350.0,
+      "audit_note": "Table 1 prints symmetric Total Systematic +340/-340 MeV whereas exact quadrature of (+230/-310, +/-190, +/-155) gives +336.19/-395.25 MeV (+340/-400); adding +/-100 MeV stat gives +350.75/-407.71 MeV (+350/-410 Table 1, rounded to +350/-400 in Abstract).",
+      "fit_methodology_MeV": 190.0,
+      "stat_MeV": 100.0,
+      "syst_dn_pub_MeV": 340.0,
+      "syst_dn_quad_MeV": 395.25,
+      "syst_up_pub_MeV": 340.0,
+      "syst_up_quad_MeV": 336.19,
+      "theory_NLL_scales_dn_MeV": 310.0,
+      "theory_NLL_scales_up_MeV": 230.0,
+      "total_dn_pub_MeV": 410.0,
+      "total_dn_quad_MeV": 407.71,
+      "total_up_pub_MeV": 350.0,
+      "total_up_quad_MeV": 350.75,
+      "ue_a14_cr_MeV": 155.0
+    },
+    "url": "https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2021-034/"
+  },
   "bmns_1605_03609_benchmark": {
     "Eq1_terms_GeV": [
       7.5564,
@@ -798,7 +868,7 @@
   "pp_conditional_offset_sensitivity": {
     "ATLAS_CMS_Run1_15meas_172p52": {
       "m_t_MC_input_GeV": 172.52,
-      "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+      "note": "Conditional 4-loop translations only; neither the e+e- offsets nor the pp soft-drop NLL offset (ATL-PHYS-PUB-2021-034) is validated for Run 1/lepton+jets Wb or CMS two-step XCone R=1.2 jet mass.",
       "offsets": [
         {
           "assumed_offset_GeV": 0.0,
@@ -814,7 +884,15 @@
           "m_bar_t_GeV": 162.6994,
           "m_t_MSR_1GeV": 172.49,
           "offset_tag": "Pythia_8p305_2309_Eq8p1",
-          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"
+          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV (e+e- 2-jettiness)"
+        },
+        {
+          "assumed_offset_GeV": 0.08,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.0476,
+          "m_bar_t_GeV": 162.6518,
+          "m_t_MSR_1GeV": 172.44,
+          "offset_tag": "ATLAS_pp_SD_PUB_2021_034",
+          "source": "ATL-PHYS-PUB-2021-034 (27 Jul 2021): +0.080 +0.350/-0.400 GeV Abstract (+0.350/-0.410 Table 1; pp light soft-drop NLL)"
         },
         {
           "assumed_offset_GeV": 0.12,
@@ -822,7 +900,7 @@
           "m_bar_t_GeV": 162.6137,
           "m_t_MSR_1GeV": 172.4,
           "offset_tag": "Herwig_7p2p1_2309_Eq8p3",
-          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"
+          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV (e+e- 2-jettiness)"
         },
         {
           "assumed_offset_GeV": 0.18,
@@ -830,7 +908,7 @@
           "m_bar_t_GeV": 162.5565,
           "m_t_MSR_1GeV": 172.34,
           "offset_tag": "Pythia_8p205_1608_prior",
-          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"
+          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV (e+e- 2-jettiness)"
         },
         {
           "assumed_offset_GeV": 0.19,
@@ -838,13 +916,13 @@
           "m_bar_t_GeV": 162.547,
           "m_t_MSR_1GeV": 172.33,
           "offset_tag": "Sherpa_2p2p11_2309_Eq8p5",
-          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"
+          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV (e+e- 2-jettiness)"
         }
       ]
     },
     "CMS_Run2_boosted_173p06": {
       "m_t_MC_input_GeV": 173.06,
-      "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+      "note": "Conditional 4-loop translations only; neither the e+e- offsets nor the pp soft-drop NLL offset (ATL-PHYS-PUB-2021-034) is validated for Run 1/lepton+jets Wb or CMS two-step XCone R=1.2 jet mass.",
       "offsets": [
         {
           "assumed_offset_GeV": 0.0,
@@ -860,7 +938,15 @@
           "m_bar_t_GeV": 163.2138,
           "m_t_MSR_1GeV": 173.03,
           "offset_tag": "Pythia_8p305_2309_Eq8p1",
-          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"
+          "source": "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV (e+e- 2-jettiness)"
+        },
+        {
+          "assumed_offset_GeV": 0.08,
+          "delta_mbar_vs_Pythia8p305_GeV": -0.0477,
+          "m_bar_t_GeV": 163.1661,
+          "m_t_MSR_1GeV": 172.98,
+          "offset_tag": "ATLAS_pp_SD_PUB_2021_034",
+          "source": "ATL-PHYS-PUB-2021-034 (27 Jul 2021): +0.080 +0.350/-0.400 GeV Abstract (+0.350/-0.410 Table 1; pp light soft-drop NLL)"
         },
         {
           "assumed_offset_GeV": 0.12,
@@ -868,7 +954,7 @@
           "m_bar_t_GeV": 163.128,
           "m_t_MSR_1GeV": 172.94,
           "offset_tag": "Herwig_7p2p1_2309_Eq8p3",
-          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"
+          "source": "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV (e+e- 2-jettiness)"
         },
         {
           "assumed_offset_GeV": 0.18,
@@ -876,7 +962,7 @@
           "m_bar_t_GeV": 163.0709,
           "m_t_MSR_1GeV": 172.88,
           "offset_tag": "Pythia_8p205_1608_prior",
-          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"
+          "source": "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV (e+e- 2-jettiness)"
         },
         {
           "assumed_offset_GeV": 0.19,
@@ -884,7 +970,7 @@
           "m_bar_t_GeV": 163.0614,
           "m_t_MSR_1GeV": 172.87,
           "offset_tag": "Sherpa_2p2p11_2309_Eq8p5",
-          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"
+          "source": "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV (e+e- 2-jettiness)"
         }
       ]
     }

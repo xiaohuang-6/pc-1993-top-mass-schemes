@@ -142,16 +142,28 @@
       "source": "2309.00547v2 Sec. 3.2.1 & Eq. (3.16)",
       "status": "DISCREPANCY",
       "tolerance": 0.001
+    },
+    {
+      "abs_diff": 55.2,
+      "claim": "Negative-side quadrature of (+230/-310, +/-190, +/-155) MeV vs printed Total Systematic -340 MeV",
+      "computed_value": 395.2,
+      "id": "CALC-14",
+      "note": "DISCREPANCY (genuine Table 1 typo): Table 1 prints Total Systematic +340/-340 MeV, whereas exact quadrature yields +336.2/-395.3 MeV (+340/-400); adding +/-100 MeV stat gives +350.7/-407.7 MeV (Table 1 prints +350/-410; Abstract prints +350/-400).",
+      "published_value": 340.0,
+      "source": "ATL-PHYS-PUB-2021-034 Table 1 (tab_01.pdf)",
+      "status": "DISCREPANCY",
+      "tolerance": 10.0
     }
   ],
   "checked_by_calculation_passing": 8,
-  "checked_by_calculation_total": 13,
+  "checked_by_calculation_total": 14,
   "discrepancy_ids": [
     "CALC-7",
     "CALC-8",
     "CALC-9",
     "CALC-10",
-    "CALC-13"
+    "CALC-13",
+    "CALC-14"
   ],
   "manual_reading_only": [
     {
@@ -162,7 +174,7 @@
     {
       "id": "MAN-2",
       "source": "2211.01456v2 Abstract & Table 1",
-      "statement": "CMS Run 2 boosted top jet mass (138 fb^-1, l+jets large-R XCone jet p_T > 400 GeV, POWHEGv2+PYTHIA 8.212 CUETP8M2T4 [2016] / 8.230 CP5 [2017-2018]): m_t = 173.06 +/- 0.84 GeV; CR 0.17 (model) / 0.09 (theory), UE 0.09 (model) / 0.13 (theory), FSR 0.02 (model) / 0.11 (theory) GeV; no separate shower-recoil variation is quoted in Table 1."
+      "statement": "CMS Run 2 boosted top jet mass (138 fb^-1, l+jets two-step exclusive XCone R=1.2, N_sub=3, R_sub=0.4, p_T > 400 GeV, POWHEGv2+PYTHIA 8.212 CUETP8M2T4 [2016] / 8.230 CP5 [2017-2018]): m_t = 173.06 +/- 0.84 GeV; CR 0.17 (model) / 0.09 (theory), UE 0.09 (model) / 0.13 (theory), FSR 0.02 (model) / 0.11 (theory) GeV; no separate shower-recoil variation is quoted in Table 1."
     },
     {
       "id": "MAN-3",
@@ -188,7 +200,12 @@
       "id": "MAN-7",
       "source": "2309.00547v2 Sec. 7 & Sec. 8",
       "statement": "Genuine PDF-printed editorial typos: Sec. 7 prints '200 GeV' for '200 MeV' (sJM Omega_1 shift), and Sec. 8 prints '460 MeV' directly below Eq. (8.4) '0.47 GeV'."
+    },
+    {
+      "id": "MAN-8",
+      "source": "ATL-PHYS-PUB-2021-034 (27 Jul 2021, CDS 2777332; 2309.00547v2 Ref. [36])",
+      "statement": "Published ATLAS pp->ttbar (13 TeV) calibration for POWHEG+PYTHIA 8 (A14, m_t^MC=172.5 GeV) using XCone R=1.0 light soft-drop (z_cut=0.01, beta=2, 750<p_T<2000 GeV, fit 172.5<m<180 GeV, NLL from 1708.02586v2, MPI=off nominal fit in Fig. 9): m_t^MSR(1 GeV)=172.42 GeV (Omega_1q=1.49 GeV, x2=0.52), Delta^MSR = 80 +350/-400 MeV (Abstract) / +350/-410 MeV (Table 1: NLL scales +230/-310, fit +/-190, UE/A14/CR +/-155, stat +/-100 MeV). Fig. 8 compares alternative MC setups (incl. Powheg+Herwig7 and 'Recoil-to-coloured off') with MPI off."
     }
   ],
-  "manual_reading_only_total": 7
+  "manual_reading_only_total": 8
 }

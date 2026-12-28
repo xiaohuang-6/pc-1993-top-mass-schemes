@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""26-case real math, physics, code, and manifest tamper suite for PC-1993.
+"""28-case real math, physics, code, and manifest tamper suite for PC-1993.
 
 Each test clones the repository into a temporary directory, injects a realistic
 mathematical, physical, code, or integrity corruption, and verifies that the
@@ -96,7 +96,7 @@ def main() -> None:
               lambda r: edit_text(r / "src/exact_symbolic_proofs.py", "(mBs_hqet - mB_hqet) - 2 * lam2b / mb", "(mBs_hqet - mB_hqet) - 4 * lam2b / mb"),
               [py, "-B", "src/exact_symbolic_proofs.py", "--verify"])
 
-    # 80-dps mpmath / 50-digit Arb mass-scheme tampers (8 cases)
+    # 80-dps mpmath / 50-digit Arb mass-scheme tampers (10 cases)
     test_case("A01_mass_N12_nl5_corrupted",
               lambda r: edit_json(r / "data" / "mass_scheme_results.json", lambda d: d["renormalon_sum_rule_1704_01580"]["5"]["O4"].__setitem__("mid", 0.777)),
               [py, "-B", "src/arb_mass_schemes.py", "--verify"])
@@ -120,6 +120,12 @@ def main() -> None:
               [py, "-B", "src/arb_mass_schemes.py", "--verify"])
     test_case("A08_pp_unconditional_flag_corrupted",
               lambda r: edit_json(r / "data" / "mass_scheme_results.json", lambda d: d["pc1993_mass_scheme_translations"][3].__setitem__("conditional_on_assumed_ee_offset", False)),
+              [py, "-B", "src/arb_mass_schemes.py", "--verify"])
+    test_case("A09_atlas_pp_softdrop_offset_corrupted",
+              lambda r: edit_json(r / "data" / "mass_scheme_results.json", lambda d: d["atlas_pp_softdrop_2021_034_calibration"].__setitem__("offset_GeV", 0.03)),
+              [py, "-B", "src/arb_mass_schemes.py", "--verify"])
+    test_case("A10_atlas_pp_table1_down_corrupted",
+              lambda r: edit_json(r / "data" / "mass_scheme_results.json", lambda d: d["atlas_pp_softdrop_2021_034_calibration"]["table1_breakdown_MeV"].__setitem__("total_dn_pub_MeV", 250.0)),
               [py, "-B", "src/arb_mass_schemes.py", "--verify"])
 
     # Archive audit tampers (3 cases)

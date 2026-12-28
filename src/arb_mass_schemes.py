@@ -15,13 +15,17 @@ Computes:
      BMNS c_5..c_15 remainder + ambiguity decomposition.
   5. Calibration translation of m_t^MC: exact e+e- 2-jettiness calibrations
      (Pythia 8.305 Monash 2013, Herwig 7.2.1 default, Sherpa 2.2.11 default;
-     2309.00547v2) separated strictly from illustrative conditional LHC pp
-     scenarios (ATLAS+CMS Run 1 combination of 15 measurements [2402.08713v2],
-     PDG 2024 direct world avg, CMS Run 2 boosted jet mass [2211.01456v2] with
-     Table 1 FSR separated from recoil variation, and light soft-drop target
-     [1708.02586v2]). Distinguishes Step A (MC->MSR(1 GeV) calibration) from
-     Step B (perturbative MSR(1 GeV)->MSbar conversion), leaves the LHC <0.5 GeV
-     question explicitly OPEN, and includes conditional e+e- offset sensitivity.
+     2309.00547v2) separated strictly from the published ATLAS pp light
+     soft-drop NLL calibration (ATL-PHYS-PUB-2021-034, 27 July 2021:
+     Delta^MSR = 80 +350/-400 MeV Abstract, +350/-410 MeV Table 1, for
+     POWHEG+PYTHIA 8 A14) and from illustrative conditional LHC pp scenarios
+     (ATLAS+CMS Run 1 combination of 15 measurements [2402.08713v2], PDG 2024
+     direct world avg, CMS Run 2 two-step XCone boosted jet mass [2211.01456v2]
+     with Table 1 FSR separated from recoil variation, and light soft-drop
+     target [1708.02586v2]). Distinguishes Step A (MC->MSR(1 GeV) calibration)
+     from Step B (perturbative MSR(1 GeV)->MSbar conversion), keeps the
+     lepton+jets Wb and CMS Run 2 <0.5 GeV questions explicitly OPEN, and
+     includes conditional offset sensitivity across e+e- and ATLAS pp offsets.
   6. 50-digit Arb check of 2309.00547v2 Eq. (3.15) Omega_1 matrix, HQET
      2607.24935v2 Eqs. (3.6), (3.13), (4.4)-(4.11), and toy PC-1993 Wb integrals.
   7. Cross-check against compiled zero-warning ISO C++17 binary.
@@ -979,13 +983,14 @@ def compute_all(repo_root: pathlib.Path) -> dict:
         ),
     ]
 
-    # 10b. Conditional offset sensitivity for pp inputs across published e+e- calibration offsets
+    # 10b. Conditional offset sensitivity for pp inputs across published e+e- and ATLAS pp calibration offsets
     offset_refs = [
         ("zero_offset_ref", 0.00, "Zero offset reference: m_t^MSR(1) = m_t^MC"),
-        ("Pythia_8p305_2309_Eq8p1", 0.03, "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV"),
-        ("Herwig_7p2p1_2309_Eq8p3", 0.12, "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV"),
-        ("Pythia_8p205_1608_prior", 0.18, "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV"),
-        ("Sherpa_2p2p11_2309_Eq8p5", 0.19, "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV"),
+        ("Pythia_8p305_2309_Eq8p1", 0.03, "2309.00547v2 Eq. (8.1): +0.03 +/- 0.21 GeV (e+e- 2-jettiness)"),
+        ("ATLAS_pp_SD_PUB_2021_034", 0.08, "ATL-PHYS-PUB-2021-034 (27 Jul 2021): +0.080 +0.350/-0.400 GeV Abstract (+0.350/-0.410 Table 1; pp light soft-drop NLL)"),
+        ("Herwig_7p2p1_2309_Eq8p3", 0.12, "2309.00547v2 Eq. (8.3): +0.12 +/- 0.25 GeV (e+e- 2-jettiness)"),
+        ("Pythia_8p205_1608_prior", 0.18, "1608.01318v1 (quoted in 2309.00547v2 Sec. 8): +0.18 +/- 0.23 GeV (e+e- 2-jettiness)"),
+        ("Sherpa_2p2p11_2309_Eq8p5", 0.19, "2309.00547v2 Eq. (8.5): +0.19 +/- 0.21 GeV (e+e- 2-jettiness)"),
     ]
     conditional_sensitivity = {}
     for key_lbl, mt_in in [("ATLAS_CMS_Run1_15meas_172p52", 172.52), ("CMS_Run2_boosted_173p06", 173.06)]:
@@ -1007,9 +1012,109 @@ def compute_all(repo_root: pathlib.Path) -> dict:
             r_s["delta_mbar_vs_Pythia8p305_GeV"] = round(r_s["m_bar_t_GeV"] - round(mbar_ref_003, 4), 4)
         conditional_sensitivity[key_lbl] = {
             "m_t_MC_input_GeV": mt_in,
-            "note": "Conditional 4-loop translations only; none of these e+e- offsets is validated for the LHC pp measurement stack.",
+            "note": "Conditional 4-loop translations only; neither the e+e- offsets nor the pp soft-drop NLL offset (ATL-PHYS-PUB-2021-034) is validated for Run 1/lepton+jets Wb or CMS two-step XCone R=1.2 jet mass.",
             "offsets": rows_sens,
         }
+
+    # 10c. Published ATLAS pp light soft-drop NLL calibration (ATL-PHYS-PUB-2021-034, 27 July 2021)
+    #      Source: official ATLAS public note & Table 1 (tab_01.pdf/png), cited in 2309.00547v2 Ref. [36].
+    at_th_up, at_th_dn, at_fit, at_ue, at_stat = 230.0, 310.0, 190.0, 155.0, 100.0
+    at_sys_up_q = math.sqrt(at_th_up**2 + at_fit**2 + at_ue**2)
+    at_sys_dn_q = math.sqrt(at_th_dn**2 + at_fit**2 + at_ue**2)
+    at_tot_up_q = math.sqrt(at_sys_up_q**2 + at_stat**2)
+    at_tot_dn_q = math.sqrt(at_sys_dn_q**2 + at_stat**2)
+    assert abs(at_sys_up_q - 336.19) < 0.1
+    assert abs(at_sys_dn_q - 395.25) < 0.1
+    assert abs(at_tot_up_q - 350.75) < 0.1
+    assert abs(at_tot_dn_q - 407.71) < 0.1
+    atlas_sd_ref = translate_mc_to_schemes(
+        "ATLAS pp light soft-drop NLL nominal (ATL-PHYS-PUB-2021-034, POWHEG+PYTHIA 8 A14)",
+        172.50, 0.0, 0.08, 0.41, 0.0, 0.0, 0.0, 0.0, 0.0,
+        is_pp_scenario=False,
+        mc_stack_and_observable="POWHEG+PYTHIA 8 (A14 tune), pp->ttbar at 13 TeV, XCone R=1.0 light soft-drop (z_cut=0.01, beta=2), 750<pT<2000 GeV, fit 172.5<m<180 GeV vs NLL (1708.02586v2)",
+        assumed_ee_offset_label="Published pp calibration (NOT e+e- transfer): ATL-PHYS-PUB-2021-034 +0.080 +0.350/-0.400 GeV (Abstract) / +0.350/-0.410 GeV (Table 1)",
+        recoil_note="Internal MC comparison in Fig. 8 (MPI off) checks 'Recoil-to-coloured off' qualitatively; not separated into Table 1.",
+        unmodeled_variations=[],
+    )
+    sb_q = atlas_sd_ref["step_B_perturbative_MSR_to_MSbar"]["quadrature_rho0_GeV"]
+    sb_l = atlas_sd_ref["step_B_perturbative_MSR_to_MSbar"]["linear_rho1_GeV"]
+    # Compare directly against CMS Run 2 (173.06 GeV) with Step B evaluated at 173.06 - 0.08 = 172.98 GeV
+    m_cms_at = mp.mpf("173.06") - mp.mpf("0.08")
+    mbar_cms_at, _, _ = msrn_to_msbar_self_consistent(m_cms_at, mp.mpf(1), as_mZ_0118, mZ_hlp, 4)
+    mbar_cms_03 = next(r["m_bar_t_GeV"] for r in conditional_sensitivity["CMS_Run2_boosted_173p06"]["offsets"] if r["offset_tag"] == "Pythia_8p305_2309_Eq8p1")
+    mbar_r1_at = next(r["m_bar_t_GeV"] for r in conditional_sensitivity["ATLAS_CMS_Run1_15meas_172p52"]["offsets"] if r["offset_tag"] == "ATLAS_pp_SD_PUB_2021_034")
+    mbar_r1_03 = next(r["m_bar_t_GeV"] for r in conditional_sensitivity["ATLAS_CMS_Run1_15meas_172p52"]["offsets"] if r["offset_tag"] == "Pythia_8p305_2309_Eq8p1")
+    # CMS Run 2 transfer illustration: ATL-PHYS-PUB-2021-034 Step A (+0.350/-0.410) + CMS Table 1 FSR (0.11) + illustrative transfer residual (0.10) + Step B
+    cms_at_tr_up_q = math.sqrt(0.350**2 + 0.11**2 + 0.10**2 + sb_q**2)
+    cms_at_tr_dn_q = math.sqrt(0.410**2 + 0.11**2 + 0.10**2 + sb_q**2)
+    cms_at_tr_up_l = 0.350 + 0.11 + 0.10 + sb_l
+    cms_at_tr_dn_l = 0.410 + 0.11 + 0.10 + sb_l
+    atlas_pp_softdrop_2021_034 = {
+        "source": "ATL-PHYS-PUB-2021-034 (27 July 2021, CDS 2777332; cited in arXiv:2309.00547v2 Ref. [36])",
+        "url": "https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2021-034/",
+        "mc_stack": "POWHEG+PYTHIA 8 (A14 tune), pp -> ttbar at 13 TeV, nominal m_t^MC = 172.5 GeV",
+        "observable": "XCone R=1.0 large-R jet mass with light soft-drop (z_cut=0.01, beta=2), 750 < p_T < 2000 GeV, fit range 172.5 < m < 180 GeV vs NLL (1708.02586v2; PRD 100, 074021)",
+        "fit_params_Fig5": {"m_t_MSR_1GeV": 172.42, "Omega_1q_GeV": 1.49, "x2": 0.52},
+        "offset_GeV": 0.08,
+        "m_t_MC_nominal_GeV": 172.50,
+        "m_t_MSR_1GeV_nominal": 172.42,
+        "m_bar_t_nominal_GeV": atlas_sd_ref["m_bar_t_GeV"],
+        "m_t_PS_20GeV_std_nominal": atlas_sd_ref["m_t_PS_20GeV_std"],
+        "m_t_1S_R30_GeV_nominal": atlas_sd_ref["m_t_1S_R30_GeV"],
+        "m_t_pole_4L_GeV_nominal": atlas_sd_ref["m_t_pole_4L_GeV"],
+        "m_t_pole_incl_5plus_GeV_nominal": atlas_sd_ref["m_t_pole_incl_5plus_GeV"],
+        "table1_breakdown_MeV": {
+            "theory_NLL_scales_up_MeV": at_th_up,
+            "theory_NLL_scales_dn_MeV": at_th_dn,
+            "fit_methodology_MeV": at_fit,
+            "ue_a14_cr_MeV": at_ue,
+            "syst_up_pub_MeV": 340.0,
+            "syst_dn_pub_MeV": 340.0,
+            "syst_up_quad_MeV": round(at_sys_up_q, 2),
+            "syst_dn_quad_MeV": round(at_sys_dn_q, 2),
+            "stat_MeV": at_stat,
+            "total_up_pub_MeV": 350.0,
+            "total_dn_pub_MeV": 410.0,
+            "total_up_quad_MeV": round(at_tot_up_q, 2),
+            "total_dn_quad_MeV": round(at_tot_dn_q, 2),
+            "abstract_total_up_MeV": 350.0,
+            "abstract_total_dn_MeV": 400.0,
+            "audit_note": "Table 1 prints symmetric Total Systematic +340/-340 MeV whereas exact quadrature of (+230/-310, +/-190, +/-155) gives +336.19/-395.25 MeV (+340/-400); adding +/-100 MeV stat gives +350.75/-407.71 MeV (+350/-410 Table 1, rounded to +350/-400 in Abstract).",
+        },
+        "step_A_plus_step_B_GeV": {
+            "step_B_quad_rho0_GeV": sb_q,
+            "step_B_linear_rho1_GeV": sb_l,
+            "abstract_rho0_up_GeV": round(math.sqrt(0.350**2 + sb_q**2), 4),
+            "abstract_rho0_dn_GeV": round(math.sqrt(0.400**2 + sb_q**2), 4),
+            "table1_rho0_up_GeV": round(math.sqrt(0.350**2 + sb_q**2), 4),
+            "table1_rho0_dn_GeV": round(math.sqrt(0.410**2 + sb_q**2), 4),
+            "table1_quad_exact_rho0_up_GeV": round(math.sqrt((at_tot_up_q / 1000.0)**2 + sb_q**2), 4),
+            "table1_quad_exact_rho0_dn_GeV": round(math.sqrt((at_tot_dn_q / 1000.0)**2 + sb_q**2), 4),
+            "table1_rho1_up_GeV": round(0.350 + sb_l, 4),
+            "table1_rho1_dn_GeV": round(0.410 + sb_l, 4),
+        },
+        "comparison_with_ee_transfer": {
+            "offset_diff_ATLAS_minus_Pythia8p305_GeV": 0.05,
+            "delta_mbar_Run1_vs_ee0p03_GeV": round(mbar_r1_at - mbar_r1_03, 4),
+            "delta_mbar_CMS_Run2_vs_ee0p03_GeV": round(float(mbar_cms_at) - mbar_cms_03, 4),
+            "CMS_Run2_cond_mbar_at_ATLAS_offset_GeV": round(float(mbar_cms_at), 4),
+            "CMS_Run2_transfer_scenario_up_rho0_GeV": round(cms_at_tr_up_q, 4),
+            "CMS_Run2_transfer_scenario_dn_rho0_GeV": round(cms_at_tr_dn_q, 4),
+            "CMS_Run2_transfer_scenario_up_rho1_GeV": round(cms_at_tr_up_l, 4),
+            "CMS_Run2_transfer_scenario_dn_rho1_GeV": round(cms_at_tr_dn_l, 4),
+        },
+        "applicability": {
+            "light_soft_drop_R1p0_750_2000_POWHEG_PYTHIA8_A14": "DIRECT_NLL_MATCH_below_0p5_rho0_but_exceeds_0p5_dn_at_rho1",
+            "CMS_Run2_two_step_XCone_R1p2_Nsub3_Rsub0p4_pTgt400": "NOT_DIRECTLY_APPLICABLE_OPEN",
+            "ATLAS_CMS_Run1_15meas_and_lepton_jets_Wb": "NOT_APPLICABLE_OPEN",
+        },
+        "caveats_for_closing_0p5_GeV": [
+            "NLL-only theory scale envelope (+230/-310 MeV); N^2LL matching not yet applied",
+            "MPI=off used for nominal fit (Fig. 9); UE/CR captured via +/-155 MeV systematic",
+            "Alternative POWHEG+HERWIG7 and MC/recoil variations in Fig. 8 (MPI off) not folded into Table 1",
+            "No explicit parton-shower cutoff Q_0 variation in Table 1",
+        ],
+    }
 
     # 11. Exact 50-digit toy PC-1993 Wb truncated-Gaussian benchmark (matching C++17)
     def toy_base_mp(m=mp.mpf("172.5"), w=mp.mpf("80.4"), win=mp.mpf(25), srel=mp.mpf("0.08")):
@@ -1159,6 +1264,7 @@ def compute_all(repo_root: pathlib.Path) -> dict:
             "mt_pole_ee_at_172p5_GeV": round(mt_pole_ee_172p5, 4),
             "sign_check_Eq4p10_minus_Eq4p14_GeV": round((172.5 - mt_pole_pp_172p5) - 0.320, 4),
         },
+        "atlas_pp_softdrop_2021_034_calibration": atlas_pp_softdrop_2021_034,
         "cms_2211_01456_Table1_check": cms_table1_check,
         "pc1993_mass_scheme_translations": translations,
         "pp_conditional_offset_sensitivity": conditional_sensitivity,
@@ -1194,11 +1300,14 @@ def main() -> None:
         t = result["pc1993_mass_scheme_translations"][3]
         tc = result["pc1993_mass_scheme_translations"][5]
         tp = result["pc1993_mass_scheme_translations"][6]
+        ta = result["atlas_pp_softdrop_2021_034_calibration"]
         print(
             f"ARB_MASS_OK dps=80 arb=50 N12_nl5={result['renormalon_sum_rule_1704_01580']['5']['O4']['mid']:.4f} "
             f"m1S_R30={result['m1s_1704_01580_Table5']['nr_R30_O5_GeV']:.3f} "
             f"tab3_max={result['dhm_2309_00547_Table3']['max_abs_diff_MeV']:.2f}MeV "
             f"run1_mbar_cond={t['m_bar_t_GeV']:.3f}GeV "
+            f"atlas_pp_mbar={ta['m_bar_t_nominal_GeV']:.3f}GeV "
+            f"atlas_ab_dn={ta['step_A_plus_step_B_GeV']['table1_rho0_dn_GeV']:.4f} "
             f"cms_fsr={tc['step_A_MSR_calibration']['fsr_theory_GeV']:.2f} "
             f"cms_rec_proxy_q={tp['combined_MC_to_MSbar']['quadrature_rho0_GeV']:.4f} "
             f"pp_0p5={t['combined_MC_to_MSbar']['question_below_0p5_GeV']} "
